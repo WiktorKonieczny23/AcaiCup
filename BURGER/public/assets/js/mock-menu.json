@@ -1,0 +1,633 @@
+{
+  "ok": true,
+  "data": {
+    "currency": "PLN",
+    "sizes": [
+      {
+        "code": "S",
+        "name": "Single",
+        "patties": 1,
+        "price": 24.0
+      },
+      {
+        "code": "D",
+        "name": "Double",
+        "patties": 2,
+        "price": 31.0
+      },
+      {
+        "code": "T",
+        "name": "Triple",
+        "patties": 3,
+        "price": 37.0
+      }
+    ],
+    "categories": [
+      {
+        "code": "bun",
+        "category_id": 1,
+        "name": "Bułka",
+        "position": 1,
+        "min": 1,
+        "max": 1,
+        "count_from_size": false,
+        "products": [
+          {
+            "id": 1,
+            "name": "Bułka maślana brioche",
+            "color": "#D9A15B",
+            "portion_g": 80,
+            "kcal": 260.0,
+            "protein_g": 8.0,
+            "carbs_g": 44.0,
+            "fat_g": 6.0,
+            "allergens": [
+              "Zboża zawierające gluten",
+              "Jaja",
+              "Mleko"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/14133026/pexels-photo-14133026.jpeg",
+              "author": "Marcia Salido",
+              "source": "https://www.pexels.com/photo/14133026/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p01.webp",
+              "top": "assets/img/layers/p01-top.webp"
+            },
+            "available": true
+          },
+          {
+            "id": 2,
+            "name": "Bułka z sezamem",
+            "color": "#E0B26E",
+            "portion_g": 75,
+            "kcal": 210.0,
+            "protein_g": 7.0,
+            "carbs_g": 38.0,
+            "fat_g": 3.5,
+            "allergens": [
+              "Zboża zawierające gluten",
+              "Sezam"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/20200307/pexels-photo-20200307.jpeg",
+              "author": "Dilara",
+              "source": "https://www.pexels.com/photo/20200307/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p02.webp",
+              "top": "assets/img/layers/p02-top.webp"
+            },
+            "available": true
+          },
+          {
+            "id": 3,
+            "name": "Bułka pełnoziarnista",
+            "color": "#A7764A",
+            "portion_g": 80,
+            "kcal": 200.0,
+            "protein_g": 8.0,
+            "carbs_g": 34.0,
+            "fat_g": 3.0,
+            "allergens": [
+              "Zboża zawierające gluten"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/12284683/pexels-photo-12284683.jpeg",
+              "author": "Towfiqu Barbhuiya",
+              "source": "https://www.pexels.com/photo/12284683/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p03.webp",
+              "top": "assets/img/layers/p03-top.webp"
+            },
+            "available": true
+          }
+        ]
+      },
+      {
+        "code": "patty",
+        "category_id": 2,
+        "name": "Mięso",
+        "position": 2,
+        "min": 1,
+        "max": 3,
+        "count_from_size": true,
+        "products": [
+          {
+            "id": 4,
+            "name": "Wołowina 100%",
+            "color": "#6B3A2A",
+            "portion_g": 120,
+            "kcal": 290.0,
+            "protein_g": 24.0,
+            "carbs_g": 0.0,
+            "fat_g": 21.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/31587899/pexels-photo-31587899.jpeg",
+              "author": "Furkan Alakoc",
+              "source": "https://www.pexels.com/photo/31587899/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p04.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 5,
+            "name": "Kurczak w panierce",
+            "color": "#C98B3C",
+            "portion_g": 110,
+            "kcal": 260.0,
+            "protein_g": 20.0,
+            "carbs_g": 14.0,
+            "fat_g": 13.0,
+            "allergens": [
+              "Zboża zawierające gluten",
+              "Jaja"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/33254639/pexels-photo-33254639.jpeg",
+              "author": "Alankrit Saini",
+              "source": "https://www.pexels.com/photo/33254639/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p05.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 6,
+            "name": "Burger roślinny z ciecierzycy",
+            "color": "#7A6A35",
+            "portion_g": 110,
+            "kcal": 230.0,
+            "protein_g": 9.0,
+            "carbs_g": 24.0,
+            "fat_g": 11.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/6275180/pexels-photo-6275180.jpeg",
+              "author": "N. Voitkevich",
+              "source": "https://www.pexels.com/photo/6275180/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p06.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 7,
+            "name": "Szarpana wieprzowina",
+            "color": "#8A4B2E",
+            "portion_g": 110,
+            "kcal": 270.0,
+            "protein_g": 22.0,
+            "carbs_g": 8.0,
+            "fat_g": 16.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/36850055/pexels-photo-36850055.jpeg",
+              "author": "Mohamed",
+              "source": "https://www.pexels.com/photo/36850055/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p07.webp",
+              "top": null
+            },
+            "available": true
+          }
+        ]
+      },
+      {
+        "code": "cheese",
+        "category_id": 3,
+        "name": "Ser",
+        "position": 3,
+        "min": 0,
+        "max": 1,
+        "count_from_size": false,
+        "products": [
+          {
+            "id": 8,
+            "name": "Cheddar",
+            "color": "#F2A93B",
+            "portion_g": 20,
+            "kcal": 80.0,
+            "protein_g": 5.0,
+            "carbs_g": 0.0,
+            "fat_g": 6.6,
+            "allergens": [
+              "Mleko"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/41209922/pexels-photo-41209922.jpeg",
+              "author": "Jonathan David",
+              "source": "https://www.pexels.com/photo/41209922/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p08.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 9,
+            "name": "Gouda",
+            "color": "#E8C25A",
+            "portion_g": 20,
+            "kcal": 72.0,
+            "protein_g": 5.0,
+            "carbs_g": 0.0,
+            "fat_g": 5.5,
+            "allergens": [
+              "Mleko"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/24871698/pexels-photo-24871698.jpeg",
+              "author": "Arda Anıl",
+              "source": "https://www.pexels.com/photo/24871698/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p09.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 10,
+            "name": "Ser pleśniowy",
+            "color": "#DCD8C8",
+            "portion_g": 20,
+            "kcal": 70.0,
+            "protein_g": 4.2,
+            "carbs_g": 0.5,
+            "fat_g": 5.7,
+            "allergens": [
+              "Mleko"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/6660061/pexels-photo-6660061.jpeg",
+              "author": "Karola G",
+              "source": "https://www.pexels.com/photo/6660061/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p10.webp",
+              "top": null
+            },
+            "available": true
+          }
+        ]
+      },
+      {
+        "code": "veggie",
+        "category_id": 4,
+        "name": "Warzywa",
+        "position": 4,
+        "min": 0,
+        "max": 3,
+        "count_from_size": false,
+        "products": [
+          {
+            "id": 11,
+            "name": "Sałata",
+            "color": "#6BAA3A",
+            "portion_g": 15,
+            "kcal": 2.0,
+            "protein_g": 0.2,
+            "carbs_g": 0.4,
+            "fat_g": 0.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/28524414/pexels-photo-28524414.jpeg",
+              "author": "Edson Colibri Cardoso",
+              "source": "https://www.pexels.com/photo/28524414/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p11.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 12,
+            "name": "Pomidor",
+            "color": "#E0412F",
+            "portion_g": 30,
+            "kcal": 5.0,
+            "protein_g": 0.3,
+            "carbs_g": 1.2,
+            "fat_g": 0.1,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/7223301/pexels-photo-7223301.jpeg",
+              "author": "A. Darmel",
+              "source": "https://www.pexels.com/photo/7223301/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p12.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 13,
+            "name": "Ogórek kiszony",
+            "color": "#8FA14A",
+            "portion_g": 25,
+            "kcal": 3.0,
+            "protein_g": 0.1,
+            "carbs_g": 0.5,
+            "fat_g": 0.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/9045144/pexels-photo-9045144.jpeg",
+              "author": "Makafood",
+              "source": "https://www.pexels.com/photo/9045144/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p13.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 14,
+            "name": "Czerwona cebula",
+            "color": "#9C3D6A",
+            "portion_g": 15,
+            "kcal": 6.0,
+            "protein_g": 0.2,
+            "carbs_g": 1.4,
+            "fat_g": 0.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/7333168/pexels-photo-7333168.jpeg",
+              "author": "Shliftik",
+              "source": "https://www.pexels.com/photo/7333168/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p14.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 15,
+            "name": "Jalapeño",
+            "color": "#4E8F2E",
+            "portion_g": 10,
+            "kcal": 3.0,
+            "protein_g": 0.1,
+            "carbs_g": 0.6,
+            "fat_g": 0.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/15357925/pexels-photo-15357925.jpeg",
+              "author": "Helloaesthe",
+              "source": "https://www.pexels.com/photo/15357925/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p15.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 16,
+            "name": "Rukola",
+            "color": "#4F7F2A",
+            "portion_g": 10,
+            "kcal": 3.0,
+            "protein_g": 0.3,
+            "carbs_g": 0.4,
+            "fat_g": 0.1,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/4519012/pexels-photo-4519012.jpeg",
+              "author": "Polina Tankilevitch",
+              "source": "https://www.pexels.com/photo/4519012/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p16.webp",
+              "top": null
+            },
+            "available": false
+          }
+        ]
+      },
+      {
+        "code": "sauce",
+        "category_id": 5,
+        "name": "Sosy",
+        "position": 5,
+        "min": 0,
+        "max": 2,
+        "count_from_size": false,
+        "products": [
+          {
+            "id": 17,
+            "name": "Ketchup",
+            "color": "#C8281E",
+            "portion_g": 15,
+            "kcal": 17.0,
+            "protein_g": 0.2,
+            "carbs_g": 3.8,
+            "fat_g": 0.0,
+            "allergens": [],
+            "image": {
+              "url": "https://images.pexels.com/photos/10519486/pexels-photo-10519486.jpeg",
+              "author": "Djavvadi",
+              "source": "https://www.pexels.com/photo/10519486/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p17.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 18,
+            "name": "Majonez",
+            "color": "#F3E9C6",
+            "portion_g": 15,
+            "kcal": 100.0,
+            "protein_g": 0.2,
+            "carbs_g": 0.4,
+            "fat_g": 11.0,
+            "allergens": [
+              "Jaja",
+              "Gorczyca"
+            ],
+            "image": {
+              "url": "https://images.pexels.com/photos/33775646/pexels-photo-33775646.jpeg",
+              "author": "Nano Erdozain",
+              "source": "https://www.pexels.com/photo/33775646/"
+            },
+            "layer": {
+              "url": "assets/img/layers/p18.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 19,
+            "name": "Sos BBQ",
+            "color": "#6E2B16",
+            "portion_g": 15,
+            "kcal": 25.0,
+            "protein_g": 0.1,
+            "carbs_g": 6.0,
+            "fat_g": 0.0,
+            "allergens": [],
+            "image": null,
+            "layer": {
+              "url": "assets/img/layers/p19.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 20,
+            "name": "Sos musztardowo-miodowy",
+            "color": "#D9A626",
+            "portion_g": 15,
+            "kcal": 40.0,
+            "protein_g": 0.4,
+            "carbs_g": 6.0,
+            "fat_g": 1.5,
+            "allergens": [
+              "Gorczyca"
+            ],
+            "image": null,
+            "layer": {
+              "url": "assets/img/layers/p20.webp",
+              "top": null
+            },
+            "available": true
+          },
+          {
+            "id": 21,
+            "name": "Sos ostry sriracha",
+            "color": "#D8371F",
+            "portion_g": 10,
+            "kcal": 9.0,
+            "protein_g": 0.2,
+            "carbs_g": 2.0,
+            "fat_g": 0.1,
+            "allergens": [],
+            "image": null,
+            "layer": {
+              "url": "assets/img/layers/p21.webp",
+              "top": null
+            },
+            "available": true
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": 1,
+        "code": "bacon",
+        "name": "Bekon",
+        "color": "#B5533C",
+        "price": 5.0,
+        "portion_g": 30,
+        "kcal": 160.0,
+        "protein_g": 11.0,
+        "carbs_g": 0.4,
+        "fat_g": 12.5,
+        "allergens": [],
+        "image": {
+          "url": "https://images.pexels.com/photos/4110372/pexels-photo-4110372.jpeg",
+          "author": "Polina Tankilevitch",
+          "source": "https://www.pexels.com/photo/4110372/"
+        },
+        "layer": {
+          "url": "assets/img/layers/e1.webp",
+          "top": null
+        },
+        "available": true
+      },
+      {
+        "id": 2,
+        "code": "egg",
+        "name": "Jajko sadzone",
+        "color": "#F7D046",
+        "price": 4.0,
+        "portion_g": 50,
+        "kcal": 90.0,
+        "protein_g": 6.5,
+        "carbs_g": 0.4,
+        "fat_g": 7.0,
+        "allergens": [
+          "Jaja"
+        ],
+        "image": {
+          "url": "https://images.pexels.com/photos/5092563/pexels-photo-5092563.jpeg",
+          "author": "Mithul Varshan",
+          "source": "https://www.pexels.com/photo/5092563/"
+        },
+        "layer": {
+          "url": "assets/img/layers/e2.webp",
+          "top": null
+        },
+        "available": true
+      },
+      {
+        "id": 3,
+        "code": "avocado",
+        "name": "Awokado",
+        "color": "#7FA83A",
+        "price": 5.0,
+        "portion_g": 40,
+        "kcal": 64.0,
+        "protein_g": 0.8,
+        "carbs_g": 3.4,
+        "fat_g": 5.9,
+        "allergens": [],
+        "image": {
+          "url": "https://images.pexels.com/photos/3988089/pexels-photo-3988089.jpeg",
+          "author": "Ellie Burgin",
+          "source": "https://www.pexels.com/photo/3988089/"
+        },
+        "layer": {
+          "url": "assets/img/layers/e3.webp",
+          "top": null
+        },
+        "available": true
+      },
+      {
+        "id": 4,
+        "code": "onion_rings",
+        "name": "Krążki cebulowe",
+        "color": "#D49A3A",
+        "price": 4.0,
+        "portion_g": 40,
+        "kcal": 165.0,
+        "protein_g": 2.0,
+        "carbs_g": 18.0,
+        "fat_g": 9.0,
+        "allergens": [
+          "Zboża zawierające gluten"
+        ],
+        "image": {
+          "url": "https://images.pexels.com/photos/8880734/pexels-photo-8880734.jpeg",
+          "author": "Ron Lach",
+          "source": "https://www.pexels.com/photo/8880734/"
+        },
+        "layer": {
+          "url": "assets/img/layers/e4.webp",
+          "top": null
+        },
+        "available": true
+      }
+    ]
+  }
+}

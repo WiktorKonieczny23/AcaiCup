@@ -1,0 +1,9 @@
+# Codzienna kopia bazy Burger Builder o 3:15.
+# Instalacja na serwerze:
+#   sudo cp scripts/burger-backup.cron /etc/cron.d/burger-backup
+#   sudo chmod 644 /etc/cron.d/burger-backup
+# Wynik każdego uruchomienia trafia do /var/log/burger-backup.log.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+15 3 * * * root /var/www/burger-builder/scripts/backup.sh >> /var/log/burger-backup.log 2>&1
