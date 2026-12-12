@@ -13,6 +13,7 @@ wystarczy krótki opis.
 | 2026-11-03 | cały zespół | Claude (Anthropic) | zdjęcia w konfiguratorze: kolumny `image_*` + migracja 001, `menu.php`, tekstury SVG w `cup.js`, miniatury i autorzy zdjęć w `app.js`, CSP | _do uzupełnienia: kto przejrzał zmiany_ |
 | 2026-11-10 | cały zespół | Claude (Anthropic) | podmiana zdjęć: 4 bazy acai na zdjęcia zespołu, wycinki samej tekstury (bez misek, talerzy, miarki) dla granoli, musli, banana, mango, czekolady i białka; migracja 002 | _do uzupełnienia: kto sprawdził_ |
 | 2026-11-24 | cały zespół | Claude (Anthropic) | etapy E2–E6: `src/pricing.php`, `src/orders.php`, `src/auth.php`, `src/errors.php`, `src/payments/`, endpointy `api/orders.php`, `api/order-status.php` i `api/admin/*`, ekrany potwierdzenia i „wkrótce”, panel personelu (`panel/`, `panel.js`), migracja 003, skrypty backupu, `tests/api_test.php`, raport bezpieczeństwa, instrukcja wdrożenia, dokument „Acai Cup – jak działa aplikacja” | Claude uruchomił 43 testy API (Apache + PHP 8.3 + MariaDB) i testy w przeglądarce. _Do uzupełnienia: kto przejrzał który plik, wynik próby obrony (zadanie 53)_ |
+| 2026-12-12 | Michal | Claude (Anthropic) | landing page mikawi łączący Acai Cup i Burger Builder (`landing/`): makieta, poprawki nazwy, kolorów (zieleń Acai Cup, brąz przy burgerze) i sekcji, `.htaccess` z CSP, adresy aplikacji w `links.js` | Michal zaakceptował podgląd po 3 rundach poprawek. _Do uzupełnienia: kto przejrzał kod_ |
 
 ## Zasady
 
