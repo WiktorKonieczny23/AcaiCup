@@ -45,6 +45,9 @@ ACAI/
 │       ├── css/style.css       # styl Wise
 │       ├── img/products/       # zdjęcia składników
 │       └── js/                 # app.js, cup.js, panel.js, api.js, dom.js, mock-menu.json
+├── landing/                    # strona startowa mikawi: Acai Cup + Burger Builder
+│   ├── index.html, .htaccess   # strona + nagłówki bezpieczeństwa, własne CSP
+│   └── assets/                 # css/landing.css, js/links.js (adresy aplikacji), img/
 ├── src/                        # wspólny kod PHP (niewidoczny z przeglądarki)
 │   ├── bootstrap.php           # początek każdego endpointu
 │   ├── db.php, response.php, request.php, errors.php
@@ -92,6 +95,18 @@ Baza importuje się sama przy pierwszym starcie. Reset: `docker compose down -v 
 
 Jeśli API nie odpowiada, konfigurator sam przełącza się na `public/assets/js/mock-menu.json`
 i pokazuje w nagłówku znacznik **„dane testowe”**. Zamówienia wtedy nie da się złożyć.
+
+### Landing page (mikawi)
+
+Wspólna strona startowa obu aplikacji leży w `landing/` – czysty HTML i CSS, bez PHP i bazy.
+
+- XAMPP: <http://localhost/ACAI/landing/>. Przyciski prowadzą do <http://localhost/ACAI/public/>
+  i <http://localhost/BURGER/public/> (Burger Builder skopiowany do `htdocs\BURGER`, jak w `BURGER/README.md`).
+- Adresy aplikacji zmienia się w jednym miejscu: `landing/assets/js/links.js`.
+- `landing/.htaccess` wpuszcza ruch do `landing/` mimo blokady z `.htaccess` w katalogu projektu
+  i ustawia własne CSP (tylko własne pliki i Google Fonts).
+- Na serwerze landing potrzebuje własnego document root (np. katalog główny domeny wskazuje na `landing/`,
+  a aplikacje działają pod swoimi ścieżkami) – wtedy wystarczy poprawić adresy w `links.js`.
 
 ## Konta testowe
 

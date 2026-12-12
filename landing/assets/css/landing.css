@@ -214,7 +214,6 @@ h1 {
 }
 .tags li {
     position: absolute;
-    top: var(--y);
     right: 5%;
     padding: 3px 12px;
     border-radius: var(--pill);
@@ -227,9 +226,11 @@ h1 {
     transition: opacity .3s, transform .3s;
 }
 .app-acai:hover .tags li { opacity: 1; transform: none; }
-.tags li:nth-child(2) { transition-delay: .05s; }
-.tags li:nth-child(3) { transition-delay: .1s; }
-.tags li:nth-child(4) { transition-delay: .15s; }
+/* Wysokość etykiet = środek kolejnych warstw kubka (bez atrybutów style – CSP). */
+.tags li:nth-child(1) { top: 30%; }
+.tags li:nth-child(2) { top: 48%; transition-delay: .05s; }
+.tags li:nth-child(3) { top: 65%; transition-delay: .1s; }
+.tags li:nth-child(4) { top: 82%; transition-delay: .15s; }
 
 /* Burger „rozbity” – jak w podglądzie aplikacji; po najechaniu rozsuwa się. */
 .stack {
