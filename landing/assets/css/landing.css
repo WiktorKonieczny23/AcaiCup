@@ -1,7 +1,7 @@
 /* =====================================================================
    Landing page – wspólna strona Acai Cup i Burger Builder.
    Marka mikawi: biel przeplatana zielenią z Acai Cup, czarne napisy,
-   limonkowy akcent (--accent).
+   limonkowy akcent (--accent). Elementy burgera w brązie z Burger Buildera.
    Kształty jak w obu aplikacjach (styl „Wise”): Inter 900 w nagłówkach,
    przyciski-pigułki, duże karty z radius 28 px.
    ===================================================================== */
@@ -16,6 +16,12 @@
     --accent-hover: #8fd960;
     --mist: #e2f6d5;        /* Linen Mist – jasne tła scen */
     --on-green: #b9d9b0;    /* tekst pomocniczy na zieleni */
+
+    /* Brąz z Burger Buildera – tylko elementy burgera. */
+    --roast: #3b1d0e;       /* Roast Brown – tło sceny, przycisk */
+    --roast-hover: #52291a;
+    --cream: #fff1d6;       /* Bun Cream – kafelki, tła */
+    --roast-muted: #77695f;
 
     --ink: #111;        /* nagłówki i tekst marki */
     --text: #2b2b2b;    /* tekst główny */
@@ -121,6 +127,8 @@ a { color: inherit; }
 .pill-ghost:hover { background: var(--green-2); }
 .pill-main { background: var(--accent); color: var(--green); }
 .pill-main:hover { background: var(--accent-hover); }
+.pill-burger { background: var(--roast); color: #fff; }
+.pill-burger:hover { background: var(--roast-hover); }
 
 /* Hero ------------------------------------------------------------------ */
 .hero { padding-block: clamp(28px, 5vw, 56px) clamp(40px, 6vw, 72px); }
@@ -184,6 +192,7 @@ h1 {
     place-items: center;
 }
 .stage { background: var(--mist); }
+.app-burger .stage { background: radial-gradient(ellipse at 50% 55%, #5a2e17 0%, var(--roast) 72%); }
 
 /* Kubek acai */
 .cup {
@@ -269,6 +278,10 @@ h1 {
 }
 .facts b { font-size: 1.15rem; font-weight: 800; color: var(--green); }
 .facts span { font-size: .8rem; color: var(--green-2); }
+
+.app-burger .facts li { background: var(--cream); }
+.app-burger .facts b { color: var(--roast); }
+.app-burger .facts span { color: var(--roast-muted); }
 
 .app-body .pill { align-self: flex-start; margin-top: auto; }
 
@@ -364,6 +377,10 @@ h1 {
     color: var(--green);
     font-weight: 700;
 }
+
+.pick-burger:hover { border-color: var(--roast); background: var(--cream); }
+.pick-burger img { background: var(--cream); }
+.pick-burger::after { background: var(--roast); color: #fff; }
 
 /* Stopka ------------------------------------------------------------------- */
 .foot {
