@@ -1,6 +1,7 @@
 /* =====================================================================
    Landing page – wspólna strona Acai Cup i Burger Builder.
-   Marka mikawi: biel, czarne napisy i jeden kolor akcentu (--accent).
+   Marka mikawi: biel przeplatana zielenią z Acai Cup, czarne napisy,
+   limonkowy akcent (--accent).
    Kształty jak w obu aplikacjach (styl „Wise”): Inter 900 w nagłówkach,
    przyciski-pigułki, duże karty z radius 28 px.
    ===================================================================== */
@@ -8,9 +9,13 @@
 :root {
     color-scheme: light;
 
-    /* Jeden kolor akcentu na całą stronę – zmiana tylko tutaj. */
-    --accent: #ff5a36;
-    --accent-hover: #f04a25;
+    /* Zieleń z Acai Cup: ciemna zieleń na pasy, limonka jako akcent. */
+    --green: #163300;       /* Forest Ink – ciemne pasy, tekst na limonce */
+    --green-2: #054d28;     /* Spruce – karty na ciemnym pasie */
+    --accent: #9fe870;      /* Lime Voltage – przyciski, numery, kropka */
+    --accent-hover: #8fd960;
+    --mist: #e2f6d5;        /* Linen Mist – jasne tła scen */
+    --on-green: #b9d9b0;    /* tekst pomocniczy na zieleni */
 
     --ink: #111;        /* nagłówki i tekst marki */
     --text: #2b2b2b;    /* tekst główny */
@@ -79,7 +84,8 @@ a { color: inherit; }
 }
 
 .brand { gap: 0; font-size: 1.7rem; }
-.dot { color: var(--accent); }
+.dot { color: var(--green-2); }
+.foot .dot { color: var(--accent); }
 
 .top-nav {
     display: flex;
@@ -103,16 +109,17 @@ a { color: inherit; }
     text-decoration: none;
     transition: background-color .15s, transform .15s;
 }
+.foot a:focus-visible { outline-color: var(--accent) !important; }
 .pill:focus-visible, .top-nav a:focus-visible, .foot a:focus-visible {
     outline: 3px solid var(--ink);
     outline-offset: 3px;
 }
 .pill::after { content: "→"; transition: transform .15s; }
 .pill:hover::after { transform: translateX(3px); }
-.pill-ghost { min-height: 44px; background: var(--ink); color: #fff; }
+.pill-ghost { min-height: 44px; background: var(--green); color: #fff; }
 .pill-ghost::after { content: none; }
-.pill-ghost:hover { background: #333; }
-.pill-main { background: var(--accent); color: #fff; }
+.pill-ghost:hover { background: var(--green-2); }
+.pill-main { background: var(--accent); color: var(--green); }
 .pill-main:hover { background: var(--accent-hover); }
 
 /* Hero ------------------------------------------------------------------ */
@@ -176,7 +183,7 @@ h1 {
     display: grid;
     place-items: center;
 }
-.stage { background: var(--tint); }
+.stage { background: var(--mist); }
 
 /* Kubek acai */
 .cup {
@@ -202,8 +209,8 @@ h1 {
     right: 5%;
     padding: 3px 12px;
     border-radius: var(--pill);
-    background: var(--ink);
-    color: #fff;
+    background: var(--green);
+    color: var(--mist);
     font-size: .8rem;
     font-weight: 600;
     opacity: .0;
@@ -254,21 +261,21 @@ h1 {
     gap: 8px;
 }
 .facts li {
-    background: var(--tint);
+    background: var(--mist);
     border-radius: var(--radius);
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
 }
-.facts b { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
-.facts span { font-size: .8rem; color: var(--muted); }
+.facts b { font-size: 1.15rem; font-weight: 800; color: var(--green); }
+.facts span { font-size: .8rem; color: var(--green-2); }
 
 .app-body .pill { align-self: flex-start; margin-top: auto; }
 
 /* Jak to działa – pas z krokami w stylu steppera aplikacji ------------------ */
 .band {
-    background: var(--tint);
-    border-block: 1px solid var(--fog);
+    background: var(--green);
+    color: var(--on-green);
     padding-block: clamp(40px, 6vw, 72px);
 }
 
@@ -286,14 +293,14 @@ h1 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
+.band .sec-title { color: #fff; }
 .steps li {
-    background: var(--paper);
-    border: 1px solid var(--fog);
+    background: var(--green-2);
     border-radius: var(--radius);
     padding: 20px;
 }
-.steps h3 { font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 800; margin: 14px 0 6px; }
-.steps p { margin: 0; color: var(--muted); font-size: .95rem; }
+.steps h3 { color: #fff; font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 800; margin: 14px 0 6px; }
+.steps p { margin: 0; color: var(--on-green); font-size: .95rem; }
 
 /* Numer kroku w kolorze akcentu. */
 .num {
@@ -303,7 +310,7 @@ h1 {
     height: 36px;
     border-radius: 50%;
     font-weight: 800;
-    color: #fff;
+    color: var(--green);
     background: var(--accent);
 }
 
@@ -332,27 +339,39 @@ h1 {
     text-align: left;
     transition: border-color .15s, background-color .15s;
 }
-.pick:hover { border-color: var(--accent); }
+.pick:hover { border-color: var(--green); background: var(--mist); }
 .pick:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .pick img {
     width: 64px;
     height: 64px;
     border-radius: 50%;
     object-fit: cover;
-    background: var(--tint);
+    background: var(--mist);
     flex-shrink: 0;
 }
 .pick:last-child img { object-fit: contain; padding: 8px 4px; }
 .pick span { display: flex; flex-direction: column; flex: 1; }
 .pick b { font-size: 1.2rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
 .pick small { color: var(--muted); font-size: .9rem; }
-.pick::after { content: "→"; font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+.pick::after {
+    content: "→";
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--green);
+    font-weight: 700;
+}
 
 /* Stopka ------------------------------------------------------------------- */
 .foot {
-    border-top: 1px solid var(--fog);
-    padding-block: 32px 40px;
+    background: var(--green);
+    color: var(--on-green);
+    padding-block: 36px 44px;
 }
+.foot .brand { color: #fff; }
 .foot-row {
     display: flex;
     flex-wrap: wrap;
@@ -360,10 +379,10 @@ h1 {
     align-items: center;
     gap: 16px 24px;
 }
-.foot p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.foot p { margin: 4px 0 0; font-size: .95rem; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
-.foot-links a { color: var(--text); text-underline-offset: 4px; }
-.foot-links a:hover { color: var(--ink); }
+.foot-links a { color: #fff; text-underline-offset: 4px; }
+.foot-links a:hover { color: var(--accent); }
 
 /* Responsywność --------------------------------------------------------- */
 @media (max-width: 900px) {
