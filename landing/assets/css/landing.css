@@ -1,5 +1,6 @@
 /* =====================================================================
-   Landing page – wspólna strona Acai Cup i Burger Builder.
+   Landing page mikawi – konfiguratory zamówień dla gastronomii.
+   Acai Cup i Burger Builder są na niej przykładami (demo).
    Marka mikawi: biel przeplatana zielenią z Acai Cup, czarne napisy,
    limonkowy akcent (--accent). Elementy burgera w brązie z Burger Buildera.
    Kształty jak w obu aplikacjach (styl „Wise”): Inter 900 w nagłówkach,
@@ -129,6 +130,10 @@ a { color: inherit; }
 .pill-main:hover { background: var(--accent-hover); }
 .pill-burger { background: var(--roast); color: #fff; }
 .pill-burger:hover { background: var(--roast-hover); }
+.pill-line { border: 2px solid var(--green); color: var(--green); }
+.pill-line:hover { background: var(--mist); }
+.pill-line::after { content: "↓"; }
+.pill-line:hover::after { transform: translateY(2px); }
 
 /* Hero ------------------------------------------------------------------ */
 .hero { padding-block: clamp(28px, 5vw, 56px) clamp(40px, 6vw, 72px); }
@@ -142,14 +147,40 @@ a { color: inherit; }
 }
 
 h1 {
-    font-size: clamp(2.6rem, 7vw, 5.2rem);
-    line-height: .98;
+    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+    line-height: 1;
 }
 
 .lead {
     margin: 0;
     font-size: 1.1rem;
     max-width: 52ch;
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Podpis nad kartami przykładów. */
+.label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-weight: 600;
+    color: var(--muted);
+}
+.label::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--mist);
+    flex-shrink: 0;
 }
 
 /* Dwie karty aplikacji obok siebie ---------------------------------------- */
@@ -328,60 +359,186 @@ h1 {
     background: var(--accent);
 }
 
-/* Wezwanie do zamówienia ------------------------------------------------ */
-.cta {
-    padding-block: clamp(48px, 7vw, 88px);
-    text-align: center;
-}
-.cta h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.02; }
-.cta > p { color: var(--muted); font-size: 1.1rem; margin: 12px auto 28px; max-width: 48ch; }
-
-.cta-pick {
+/* „To tylko dwa przykłady” – konfigurator do każdego menu ------------------ */
+.any {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 320px));
-    justify-content: center;
-    gap: 16px;
-}
-.pick {
-    display: flex;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 48px;
     align-items: center;
-    gap: 16px;
-    padding: 12px 24px 12px 12px;
-    border: 1px solid var(--fog);
-    border-radius: var(--pill);
-    text-decoration: none;
-    text-align: left;
-    transition: border-color .15s, background-color .15s;
-}
-.pick:hover { border-color: var(--green); background: var(--mist); }
-.pick:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.pick img {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    object-fit: cover;
+    margin-top: clamp(16px, 2vw, 24px);
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--radius-lg);
     background: var(--mist);
-    flex-shrink: 0;
 }
-.pick:last-child img { object-fit: contain; padding: 8px 4px; }
-.pick span { display: flex; flex-direction: column; flex: 1; }
-.pick b { font-size: 1.2rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-.pick small { color: var(--muted); font-size: .9rem; }
-.pick::after {
-    content: "→";
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--accent);
+.any h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; }
+.any p { margin: 12px 0 24px; max-width: 46ch; }
+
+.any-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.any-chips li {
+    padding: 10px 18px;
+    border-radius: var(--pill);
+    background: var(--paper);
     color: var(--green);
     font-weight: 700;
 }
+.any-chips li:nth-child(5n + 2) { background: var(--accent); }
+.any-chips .you {
+    background: var(--green);
+    color: #fff;
+    outline: 2px dashed var(--accent);
+    outline-offset: 3px;
+}
 
-.pick-burger:hover { border-color: var(--roast); background: var(--cream); }
-.pick-burger img { background: var(--cream); }
-.pick-burger::after { background: var(--roast); color: #fff; }
+/* Korzyści ----------------------------------------------------------------- */
+.benefits { padding-block: clamp(48px, 7vw, 88px); }
+
+.ben {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.ben li {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--mist);
+}
+.ben h3 {
+    margin: 16px 0 6px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--green);
+}
+.ben p { margin: 0; font-size: .95rem; }
+
+.ico {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--green);
+}
+.ico svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Film pionowy (shorts) ---------------------------------------------------- */
+.film-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: center;
+}
+.film-row .short { justify-self: center; }
+.film { overflow: hidden; }  /* cień telefonu nie wychodzi poza pas */
+.film-text p { margin: 0; font-size: 1.1rem; max-width: 46ch; }
+
+.short {
+    position: relative;
+    width: min(300px, 72vw);
+    aspect-ratio: 9 / 16;
+    border: 10px solid #0b1a00;
+    border-radius: 36px;
+    background: var(--mist);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7);
+}
+.short-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+}
+.short.has-video .short-video { opacity: 1; pointer-events: auto; }
+.short.has-video .short-ph { display: none; }
+
+.short-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    color: var(--green);
+}
+.short-ph b { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+.short-ph small { color: var(--green-2); font-size: .9rem; }
+.play {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.play::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    top: 21px;
+    border-style: solid;
+    border-width: 15px 0 15px 23px;
+    border-color: transparent transparent transparent var(--green);
+}
+
+/* Kontakt ------------------------------------------------------------------ */
+.contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: 28px 48px;
+    align-items: center;
+    padding-block: clamp(48px, 7vw, 88px);
+}
+.contact .sec-title { margin-bottom: 16px; }
+.contact-text p { margin: 0; font-size: 1.1rem; color: var(--muted); max-width: 48ch; }
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius-lg);
+    background: var(--green);
+    color: #fff;
+}
+.contact-card dl { display: grid; gap: 18px; margin: 0; }
+.contact-card dt { color: var(--on-green); font-size: .9rem; font-weight: 600; }
+.contact-card dd {
+    margin: 2px 0 0;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+.contact-card dd a { color: #fff; text-decoration: none; }
+.contact-card dd a:hover { color: var(--accent); }
+.contact-card dd a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.contact-card .pill { align-self: flex-start; }
 
 /* Stopka ------------------------------------------------------------------- */
 .foot {
@@ -393,29 +550,34 @@ h1 {
 .foot-row {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px 24px;
+    align-items: flex-start;
+    gap: 28px 56px;
 }
+.foot-brand { flex: 1 1 260px; }
 .foot p { margin: 4px 0 0; font-size: .95rem; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+.foot-links { display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
+.foot-links b { color: #fff; font-weight: 800; }
 .foot-links a { color: #fff; text-underline-offset: 4px; }
 .foot-links a:hover { color: var(--accent); }
 
 /* Responsywność --------------------------------------------------------- */
 @media (max-width: 900px) {
-    .hero-text { grid-template-columns: minmax(0, 1fr); }
-    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-text,
+    .any,
+    .contact { grid-template-columns: minmax(0, 1fr); }
+    .steps,
+    .ben { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .film-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 720px) {
     .duo { grid-template-columns: minmax(0, 1fr); }
     .top-nav a:not(.pill) { display: none; }
-    .cta-pick { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 520px) {
-    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps,
+    .ben { grid-template-columns: minmax(0, 1fr); }
     .facts b { font-size: 1rem; }
 }
 
