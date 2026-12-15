@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>mikawi – konfiguratory zamówień dla gastronomii</title>
+    <meta name="description" content="W mikawi projektujemy i wdrażamy konfiguratory zamówień dla gastronomii. Klient składa danie krok po kroku, widzi cenę, kalorie i alergeny, a obsługa dostaje gotowe zamówienie.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap">
+    <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="top">
+    <div class="wrap top-row">
+        <a class="brand" href="./">
+            mikawi<span class="dot" aria-hidden="true">.</span>
+        </a>
+        <nav class="top-nav" aria-label="Główna nawigacja">
+            <a href="#przyklady">Przykłady</a>
+            <a href="#jak">Jak to działa</a>
+            <a href="#korzysci">Korzyści</a>
+            <a href="#film">Film</a>
+            <a class="pill pill-ghost" href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero wrap" id="start">
+        <div class="hero-text">
+            <h1>Twoi klienci skomponują danie sami.</h1>
+            <div>
+                <p class="lead">W mikawi projektujemy i wdrażamy konfiguratory zamówień dla gastronomii. Twój klient składa
+                    danie krok po kroku i od razu widzi cenę, kalorie i alergeny, a obsługa dostaje gotowe zamówienie w panelu.</p>
+                <div class="hero-cta">
+                    <a class="pill pill-main" href="#kontakt">Porozmawiajmy</a>
+                    <a class="pill pill-line" href="#przyklady">Zobacz przykłady</a>
+                </div>
+            </div>
+        </div>
+
+        <p class="label" id="przyklady">Przykłady naszych konfiguratorów. Oba możesz wypróbować.</p>
+        <div class="duo">
+            <!-- Acai Cup: paleta Forest Ink + Lime -->
+            <article class="app app-acai">
+                <div class="app-head">
+                    <img src="assets/img/acai-logo.png" alt="" width="40" height="40">
+                    <span>Acai Cup</span>
+                </div>
+                <div class="stage stage-acai">
+                    <svg class="cup" viewBox="0 0 240 300" role="img" aria-label="Przykładowy kubek acai w czterech warstwach">
+                        <defs>
+                            <clipPath id="cup-clip"><polygon points="34,58 206,58 178,278 62,278"/></clipPath>
+                            <pattern id="t-acai" patternUnits="userSpaceOnUse" x="0" y="215" width="240" height="70"><image href="assets/img/cup-acai-z-bananem.jpg" width="240" height="70" preserveAspectRatio="xMidYMid slice"/></pattern>
+                            <pattern id="t-granola" patternUnits="userSpaceOnUse" x="0" y="160" width="240" height="70"><image href="assets/img/cup-granola-klasyczna.jpg" width="240" height="70" preserveAspectRatio="xMidYMid slice"/></pattern>
+                            <pattern id="t-mango" patternUnits="userSpaceOnUse" x="0" y="107" width="240" height="70"><image href="assets/img/cup-mango.jpg" width="240" height="70" preserveAspectRatio="xMidYMid slice"/></pattern>
+                            <pattern id="t-krem" patternUnits="userSpaceOnUse" x="0" y="54" width="240" height="70"><image href="assets/img/cup-krem-kokosowy.jpg" width="240" height="70" preserveAspectRatio="xMidYMid slice"/></pattern>
+                            <pattern id="t-musli" patternUnits="userSpaceOnUse" x="30" y="20" width="180" height="50"><image href="assets/img/cup-musli-czekoladowe.jpg" width="180" height="50" preserveAspectRatio="xMidYMid slice"/></pattern>
+                        </defs>
+                        <ellipse cx="120" cy="286" rx="74" ry="7" fill="#000" opacity=".12"/>
+                        <path class="mound" d="M 38 62 C 48 44, 74 32, 120 32 C 166 32, 192 44, 202 62 Z" fill="url(#t-musli)"/>
+                        <g clip-path="url(#cup-clip)">
+                            <rect width="240" height="300" fill="#eee"/>
+                            <path d="M10 62 Q21 58 32 62 Q43 66 54 62 Q65 58 76 62 Q87 66 98 62 Q109 58 120 62 Q131 66 142 62 Q153 58 164 62 Q175 66 186 62 Q197 58 208 62 Q219 66 230 62 L230 290 L10 290 Z" fill="url(#t-krem)"/>
+                            <path d="M10 115 Q21 110 32 115 Q43 120 54 115 Q65 110 76 115 Q87 120 98 115 Q109 110 120 115 Q131 120 142 115 Q153 110 164 115 Q175 120 186 115 Q197 110 208 115 Q219 120 230 115 L230 290 L10 290 Z" fill="url(#t-mango)"/>
+                            <path d="M10 168 Q21 164 32 168 Q43 172 54 168 Q65 164 76 168 Q87 172 98 168 Q109 164 120 168 Q131 172 142 168 Q153 164 164 168 Q175 172 186 168 Q197 164 208 168 Q219 172 230 168 L230 290 L10 290 Z" fill="url(#t-granola)"/>
+                            <path d="M10 221 Q21 216 32 221 Q43 226 54 221 Q65 216 76 221 Q87 226 98 221 Q109 216 120 221 Q131 226 142 221 Q153 216 164 221 Q175 226 186 221 Q197 216 208 221 Q219 226 230 221 L230 290 L10 290 Z" fill="url(#t-acai)"/>
+                            <rect x="44" y="70" width="6" height="200" rx="3" fill="#fff" opacity=".18" transform="rotate(-6 47 170)"/>
+                        </g>
+                        <polygon points="34,58 206,58 178,278 62,278" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="28" y="53" width="184" height="10" rx="5" fill="#fff" stroke="#111" stroke-width="2.5"/>
+                    </svg>
+                    <ul class="tags" aria-hidden="true">
+                        <li>Krem kokosowy</li>
+                        <li>Mango</li>
+                        <li>Granola</li>
+                        <li>Acai z bananem</li>
+                    </ul>
+                </div>
+                <div class="app-body">
+                    <h2>Kubek acai z czterech warstw</h2>
+                    <p>Baza acai, granola, owoce i krem, a na wierzchu toppingi i białko, jeśli chcesz.</p>
+                    <ul class="facts">
+                        <li><b>S · M · L</b><span>rozmiary</span></li>
+                        <li><b>19 zł</b><span>cena od</span></li>
+                        <li><b>19</b><span>składników warstw</span></li>
+                    </ul>
+                    <a class="pill pill-main" data-app="acai" href="/ACAI/public/">Wypróbuj demo</a>
+                </div>
+            </article>
+
+            <!-- Burger Builder: paleta Roast Brown + Mustard -->
+            <article class="app app-burger">
+                <div class="app-head">
+                    <img src="assets/img/burger-mark.svg" alt="" width="32" height="32">
+                    <span>Burger Builder</span>
+                </div>
+                <div class="stage stage-burger" role="img" aria-label="Przykładowy burger rozłożony na warstwy">
+                    <div class="stack">
+                        <img class="l-bun-top" src="assets/img/burger-p02-top.webp" alt="">
+                        <img class="l-thin" src="assets/img/burger-p11.webp" alt="">
+                        <img class="l-thin" src="assets/img/burger-p12.webp" alt="">
+                        <img class="l-thin" src="assets/img/burger-p08.webp" alt="">
+                        <img src="assets/img/burger-p04.webp" alt="">
+                        <img class="l-bun-bottom" src="assets/img/burger-p02.webp" alt="">
+                    </div>
+                </div>
+                <div class="app-body">
+                    <h2>Burger złożony warstwa po warstwie</h2>
+                    <p>Bułka, kotlety, ser, warzywa i sosy, a do tego płatne dodatki: bekon, jajko, awokado.</p>
+                    <ul class="facts">
+                        <li><b>1 · 2 · 3</b><span>kotlety</span></li>
+                        <li><b>24 zł</b><span>cena od</span></li>
+                        <li><b>25</b><span>składników i dodatków</span></li>
+                    </ul>
+                    <a class="pill pill-burger" data-app="burger" href="/BURGER/public/">Wypróbuj demo</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Każde menu: Acai Cup i Burger Builder to tylko przykłady -->
+        <div class="any">
+            <div class="any-text">
+                <h2>To tylko dwa przykłady.</h2>
+                <p>Konfigurator przygotujemy do każdego menu, w którym klient składa danie ze składników.
+                    Z Twoimi produktami, cenami, zdjęciami i w kolorach Twojej marki.</p>
+                <a class="pill pill-main" href="#kontakt">Opowiedz nam o swoim menu</a>
+            </div>
+            <ul class="any-chips" aria-label="Przykładowe rodzaje konfiguratorów">
+                <li>Pizza</li>
+                <li>Poke bowl</li>
+                <li>Sałatki</li>
+                <li>Kanapki</li>
+                <li>Wrapy</li>
+                <li>Makarony</li>
+                <li>Naleśniki</li>
+                <li>Gofry</li>
+                <li>Lody</li>
+                <li>Desery</li>
+                <li>Smoothie</li>
+                <li>Kawa</li>
+                <li class="you">Twoje danie</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="band" id="jak">
+        <div class="wrap">
+            <h2 class="sec-title">Jak to działa dla Twojego klienta</h2>
+            <ol class="steps">
+                <li><span class="num">1</span><h3>Wybiera rozmiar</h3><p>Rozmiar mówi, ile warstw albo składników jest w cenie.</p></li>
+                <li><span class="num">2</span><h3>Dobiera składniki</h3><p>Podgląd dania zmienia się z każdym wyborem.</p></li>
+                <li><span class="num">3</span><h3>Widzi cenę i makro</h3><p>Cena, kalorie, makroskładniki i alergeny liczą się na bieżąco.</p></li>
+                <li><span class="num">4</span><h3>Odbiera po numerze</h3><p>Bez zakładania konta. Numer dostaje od razu, a obsługa widzi zamówienie w panelu.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="wrap benefits" id="korzysci">
+        <h2 class="sec-title">Co zyskujesz z konfiguratorem</h2>
+        <ul class="ben">
+            <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <h3>Mniej pomyłek w zamówieniach</h3>
+                <p>Klient sam wybiera składniki, a obsługa dostaje zamówienie dokładnie takie, jakie złożył.</p>
+            </li>
+            <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+                <h3>Łatwiej sprzedajesz dodatki</h3>
+                <p>Płatne toppingi, podwójne porcje czy dodatkowe białko są pod ręką w każdym kroku zamówienia.</p>
+            </li>
+            <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></span>
+                <h3>Kalorie i alergeny bez liczenia</h3>
+                <p>Konfigurator sam sumuje kalorie, makroskładniki i alergeny z danych Twoich produktów.</p>
+            </li>
+            <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></span>
+                <h3>Panel dla obsługi</h3>
+                <p>Zamówienia i ich statusy, dostępność produktów, ceny i podsumowanie dnia w jednym miejscu.</p>
+            </li>
+            <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span>
+                <h3>Zamówienia bez kolejki</h3>
+                <p>Klient zamawia na telefonie, bez zakładania konta, i odbiera danie po numerze.</p>
+            </li>
+            <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/></svg></span>
+                <h3>W kolorach Twojej marki</h3>
+                <p>Dopasujemy konfigurator do Twojego logo, kolorów i zdjęć składników. Tak jak Acai Cup i Burger Builder mają każdy własny wygląd.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="band film" id="film">
+        <div class="wrap film-row">
+            <div class="film-text">
+                <h2 class="sec-title">Zobacz nasz konfigurator w akcji</h2>
+                <p>W krótkim filmie pokazujemy, jak klient składa zamówienie w konfiguratorze i jak trafia ono do obsługi.</p>
+            </div>
+            <!-- Miejsce na film pionowy (shorts). Plik: assets/video/short.mp4 – pojawi się sam (assets/js/short.js). -->
+            <div class="short" id="short">
+                <video class="short-video" src="assets/video/short.mp4" controls playsinline preload="metadata" aria-label="Film: konfigurator mikawi w akcji"></video>
+                <div class="short-ph" aria-hidden="true">
+                    <span class="play"></span>
+                    <b>Tu pojawi się nasz film</b>
+                    <small>format pionowy 9:16</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap contact" id="kontakt">
+        <div class="contact-text">
+            <h2 class="sec-title">Porozmawiajmy o Twoim menu</h2>
+            <p>Napisz, co sprzedajesz. Pokażemy, jak mógłby wyglądać konfigurator dla Twojego lokalu,
+                i odpowiemy na pytania o wdrożenie.</p>
+        </div>
+        <!-- TODO: prawdziwe dane kontaktowe mikawi (także w stopce) -->
+        <div class="contact-card">
+            <dl>
+                <div><dt>E-mail</dt><dd><a href="mailto:kontakt@example.com">kontakt@example.com</a></dd></div>
+                <div><dt>Telefon</dt><dd><a href="tel:+48000000000">+48 000 000 000</a></dd></div>
+            </dl>
+            <a class="pill pill-main" href="mailto:kontakt@example.com">Napisz do nas</a>
+        </div>
+    </section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-row">
+        <div class="foot-brand">
+            <div class="brand">
+                mikawi<span class="dot" aria-hidden="true">.</span>
+            </div>
+            <p>Konfiguratory zamówień dla gastronomii</p>
+        </div>
+        <nav class="foot-links" aria-label="Przykładowe konfiguratory">
+            <b>Przykłady</b>
+            <a data-app="acai" href="/ACAI/public/">Acai Cup</a>
+            <a data-app="burger" href="/BURGER/public/">Burger Builder</a>
+        </nav>
+        <nav class="foot-links" aria-label="Panele personelu">
+            <b>Panel personelu</b>
+            <a data-app="acai-panel" href="/ACAI/public/panel/">Acai Cup</a>
+            <a data-app="burger-panel" href="/BURGER/public/panel/">Burger Builder</a>
+        </nav>
+        <div class="foot-links">
+            <b>Kontakt</b>
+            <a href="mailto:kontakt@example.com">kontakt@example.com</a>
+            <a href="tel:+48000000000">+48 000 000 000</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/links.js"></script>
+<script src="assets/js/short.js"></script>
+</body>
+</html>

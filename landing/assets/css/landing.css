@@ -1,0 +1,590 @@
+/* =====================================================================
+   Landing page mikawi – konfiguratory zamówień dla gastronomii.
+   Acai Cup i Burger Builder są na niej przykładami (demo).
+   Marka mikawi: biel przeplatana zielenią z Acai Cup, czarne napisy,
+   limonkowy akcent (--accent). Elementy burgera w brązie z Burger Buildera.
+   Kształty jak w obu aplikacjach (styl „Wise”): Inter 900 w nagłówkach,
+   przyciski-pigułki, duże karty z radius 28 px.
+   ===================================================================== */
+
+:root {
+    color-scheme: light;
+
+    /* Zieleń z Acai Cup: ciemna zieleń na pasy, limonka jako akcent. */
+    --green: #163300;       /* Forest Ink – ciemne pasy, tekst na limonce */
+    --green-2: #054d28;     /* Spruce – karty na ciemnym pasie */
+    --accent: #9fe870;      /* Lime Voltage – przyciski, numery, kropka */
+    --accent-hover: #8fd960;
+    --mist: #e2f6d5;        /* Linen Mist – jasne tła scen */
+    --on-green: #b9d9b0;    /* tekst pomocniczy na zieleni */
+
+    /* Brąz z Burger Buildera – tylko elementy burgera. */
+    --roast: #3b1d0e;       /* Roast Brown – tło sceny, przycisk */
+    --roast-hover: #52291a;
+    --cream: #fff1d6;       /* Bun Cream – kafelki, tła */
+    --roast-muted: #77695f;
+
+    --ink: #111;        /* nagłówki i tekst marki */
+    --text: #2b2b2b;    /* tekst główny */
+    --muted: #6b6b6b;   /* tekst pomocniczy */
+    --fog: #e7e7e7;     /* ramki */
+    --paper: #fff;
+    --tint: #f5f5f4;    /* tło scen i pasów */
+
+    --radius: 10px;
+    --radius-lg: 28px;
+    --pill: 9999px;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font: 16px/1.55 var(--font);
+    overflow-x: clip;
+}
+
+html { scroll-padding-top: 80px; scroll-behavior: smooth; }
+
+h1, h2, h3, .brand {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 0;
+}
+
+a { color: inherit; }
+
+.wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Nagłówek ------------------------------------------------------------ */
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(255 255 255 / .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--fog);
+}
+
+.top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.45rem;
+    text-decoration: none;
+}
+
+.brand { gap: 0; font-size: 1.7rem; }
+.dot { color: var(--green-2); }
+.foot .dot { color: var(--accent); }
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px 22px;
+    font-weight: 600;
+}
+.top-nav a:not(.pill) { text-decoration: none; color: var(--text); }
+.top-nav a:not(.pill):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Przyciski-pigułki --------------------------------------------------- */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 26px;
+    border-radius: var(--pill);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .15s, transform .15s;
+}
+.foot a:focus-visible { outline-color: var(--accent) !important; }
+.pill:focus-visible, .top-nav a:focus-visible, .foot a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+.pill::after { content: "→"; transition: transform .15s; }
+.pill:hover::after { transform: translateX(3px); }
+.pill-ghost { min-height: 44px; background: var(--green); color: #fff; }
+.pill-ghost::after { content: none; }
+.pill-ghost:hover { background: var(--green-2); }
+.pill-main { background: var(--accent); color: var(--green); }
+.pill-main:hover { background: var(--accent-hover); }
+.pill-burger { background: var(--roast); color: #fff; }
+.pill-burger:hover { background: var(--roast-hover); }
+.pill-line { border: 2px solid var(--green); color: var(--green); }
+.pill-line:hover { background: var(--mist); }
+.pill-line::after { content: "↓"; }
+.pill-line:hover::after { transform: translateY(2px); }
+
+/* Hero ------------------------------------------------------------------ */
+.hero { padding-block: clamp(28px, 5vw, 56px) clamp(40px, 6vw, 72px); }
+
+.hero-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 16px 48px;
+    align-items: end;
+    margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+    line-height: 1;
+}
+
+.lead {
+    margin: 0;
+    font-size: 1.1rem;
+    max-width: 52ch;
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Podpis nad kartami przykładów. */
+.label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-weight: 600;
+    color: var(--muted);
+}
+.label::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--mist);
+    flex-shrink: 0;
+}
+
+/* Dwie karty aplikacji obok siebie ---------------------------------------- */
+.duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    padding: clamp(16px, 2vw, 24px);
+    background: var(--paper);
+    border: 1px solid var(--fog);
+    color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
+}
+.app:hover { border-color: #cfcfcf; box-shadow: 0 18px 40px -24px rgb(0 0 0 / .35); }
+
+.app-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+}
+.app-burger .app-head img { margin: 4px; }
+.app-head { color: var(--ink); }
+
+.stage {
+    position: relative;
+    border-radius: 20px;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+.stage { background: var(--mist); }
+.app-burger .stage { background: radial-gradient(ellipse at 50% 55%, #5a2e17 0%, var(--roast) 72%); }
+
+/* Kubek acai */
+.cup {
+    height: 88%;
+    width: auto;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+.mound { transition: transform .4s cubic-bezier(.2, .8, .2, 1); transform-origin: 120px 62px; }
+.app-acai:hover .cup { transform: translateY(-6px) rotate(-2deg); }
+.app-acai:hover .mound { transform: translateY(-6px); }
+
+.tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.tags li {
+    position: absolute;
+    right: 5%;
+    padding: 3px 12px;
+    border-radius: var(--pill);
+    background: var(--green);
+    color: var(--mist);
+    font-size: .8rem;
+    font-weight: 600;
+    opacity: .0;
+    transform: translateX(8px);
+    transition: opacity .3s, transform .3s;
+}
+.app-acai:hover .tags li { opacity: 1; transform: none; }
+/* Wysokość etykiet = środek kolejnych warstw kubka (bez atrybutów style – CSP). */
+.tags li:nth-child(1) { top: 30%; }
+.tags li:nth-child(2) { top: 48%; transition-delay: .05s; }
+.tags li:nth-child(3) { top: 65%; transition-delay: .1s; }
+.tags li:nth-child(4) { top: 82%; transition-delay: .15s; }
+
+/* Burger „rozbity” – jak w podglądzie aplikacji; po najechaniu rozsuwa się. */
+.stack {
+    --gap: 2px;
+    width: 62%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap);
+    transition: gap .45s cubic-bezier(.2, .8, .2, 1);
+}
+.stack img { width: 100%; height: auto; display: block; }
+.stack .l-thin { width: 104%; margin-block: -4%; }
+.stack .l-bun-top { margin-bottom: -6%; }
+.stack .l-bun-bottom { margin-top: -3%; }
+.app-burger:hover .stack { --gap: 14px; }
+
+.app-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    padding: 20px 4px 4px;
+}
+.app-body h2 {
+    color: var(--ink);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.05;
+}
+.app-body p { margin: 0; color: var(--muted); max-width: 46ch; }
+
+.facts {
+    list-style: none;
+    margin: 4px 0 8px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+.facts li {
+    background: var(--mist);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+}
+.facts b { font-size: 1.15rem; font-weight: 800; color: var(--green); }
+.facts span { font-size: .8rem; color: var(--green-2); }
+
+.app-burger .facts li { background: var(--cream); }
+.app-burger .facts b { color: var(--roast); }
+.app-burger .facts span { color: var(--roast-muted); }
+
+.app-body .pill { align-self: flex-start; margin-top: auto; }
+
+/* Jak to działa – pas z krokami w stylu steppera aplikacji ------------------ */
+.band {
+    background: var(--green);
+    color: var(--on-green);
+    padding-block: clamp(40px, 6vw, 72px);
+}
+
+.sec-title {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.05;
+    margin-bottom: 28px;
+}
+
+.steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.band .sec-title { color: #fff; }
+.steps li {
+    background: var(--green-2);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+.steps h3 { color: #fff; font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 800; margin: 14px 0 6px; }
+.steps p { margin: 0; color: var(--on-green); font-size: .95rem; }
+
+/* Numer kroku w kolorze akcentu. */
+.num {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--accent);
+}
+
+/* „To tylko dwa przykłady” – konfigurator do każdego menu ------------------ */
+.any {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 48px;
+    align-items: center;
+    margin-top: clamp(16px, 2vw, 24px);
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+}
+.any h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; }
+.any p { margin: 12px 0 24px; max-width: 46ch; }
+
+.any-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.any-chips li {
+    padding: 10px 18px;
+    border-radius: var(--pill);
+    background: var(--paper);
+    color: var(--green);
+    font-weight: 700;
+}
+.any-chips li:nth-child(5n + 2) { background: var(--accent); }
+.any-chips .you {
+    background: var(--green);
+    color: #fff;
+    outline: 2px dashed var(--accent);
+    outline-offset: 3px;
+}
+
+/* Korzyści ----------------------------------------------------------------- */
+.benefits { padding-block: clamp(48px, 7vw, 88px); }
+
+.ben {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.ben li {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--mist);
+}
+.ben h3 {
+    margin: 16px 0 6px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--green);
+}
+.ben p { margin: 0; font-size: .95rem; }
+
+.ico {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--green);
+}
+.ico svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Film pionowy (shorts) ---------------------------------------------------- */
+.film-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: center;
+}
+.film-row .short { justify-self: center; }
+.film { overflow: hidden; }  /* cień telefonu nie wychodzi poza pas */
+.film-text p { margin: 0; font-size: 1.1rem; max-width: 46ch; }
+
+.short {
+    position: relative;
+    width: min(300px, 72vw);
+    aspect-ratio: 9 / 16;
+    border: 10px solid #0b1a00;
+    border-radius: 36px;
+    background: var(--mist);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7);
+}
+.short-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+}
+.short.has-video .short-video { opacity: 1; pointer-events: auto; }
+.short.has-video .short-ph { display: none; }
+
+.short-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    color: var(--green);
+}
+.short-ph b { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+.short-ph small { color: var(--green-2); font-size: .9rem; }
+.play {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.play::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    top: 21px;
+    border-style: solid;
+    border-width: 15px 0 15px 23px;
+    border-color: transparent transparent transparent var(--green);
+}
+
+/* Kontakt ------------------------------------------------------------------ */
+.contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: 28px 48px;
+    align-items: center;
+    padding-block: clamp(48px, 7vw, 88px);
+}
+.contact .sec-title { margin-bottom: 16px; }
+.contact-text p { margin: 0; font-size: 1.1rem; color: var(--muted); max-width: 48ch; }
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius-lg);
+    background: var(--green);
+    color: #fff;
+}
+.contact-card dl { display: grid; gap: 18px; margin: 0; }
+.contact-card dt { color: var(--on-green); font-size: .9rem; font-weight: 600; }
+.contact-card dd {
+    margin: 2px 0 0;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+.contact-card dd a { color: #fff; text-decoration: none; }
+.contact-card dd a:hover { color: var(--accent); }
+.contact-card dd a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.contact-card .pill { align-self: flex-start; }
+
+/* Stopka ------------------------------------------------------------------- */
+.foot {
+    background: var(--green);
+    color: var(--on-green);
+    padding-block: 36px 44px;
+}
+.foot .brand { color: #fff; }
+.foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 56px;
+}
+.foot-brand { flex: 1 1 260px; }
+.foot p { margin: 4px 0 0; font-size: .95rem; }
+.foot-links { display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
+.foot-links b { color: #fff; font-weight: 800; }
+.foot-links a { color: #fff; text-underline-offset: 4px; }
+.foot-links a:hover { color: var(--accent); }
+
+/* Responsywność --------------------------------------------------------- */
+@media (max-width: 900px) {
+    .hero-text,
+    .any,
+    .contact { grid-template-columns: minmax(0, 1fr); }
+    .steps,
+    .ben { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .film-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+    .duo { grid-template-columns: minmax(0, 1fr); }
+    .top-nav a:not(.pill) { display: none; }
+}
+
+@media (max-width: 520px) {
+    .steps,
+    .ben { grid-template-columns: minmax(0, 1fr); }
+    .facts b { font-size: 1rem; }
+}
+
+@media (hover: none) {
+    .tags li { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}

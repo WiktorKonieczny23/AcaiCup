@@ -45,6 +45,9 @@ ACAI/
 │       ├── css/style.css       # styl Wise
 │       ├── img/products/       # zdjęcia składników
 │       └── js/                 # app.js, cup.js, panel.js, api.js, dom.js, mock-menu.json
+├── landing/                    # strona mikawi: konfiguratory dla gastronomii (Acai Cup i Burger Builder jako przykłady)
+│   ├── index.html, .htaccess   # strona + nagłówki bezpieczeństwa, własne CSP
+│   └── assets/                 # css/landing.css, js/links.js (adresy aplikacji), js/short.js (film), img/, video/
 ├── src/                        # wspólny kod PHP (niewidoczny z przeglądarki)
 │   ├── bootstrap.php           # początek każdego endpointu
 │   ├── db.php, response.php, request.php, errors.php
@@ -92,6 +95,26 @@ Baza importuje się sama przy pierwszym starcie. Reset: `docker compose down -v 
 
 Jeśli API nie odpowiada, konfigurator sam przełącza się na `public/assets/js/mock-menu.json`
 i pokazuje w nagłówku znacznik **„dane testowe”**. Zamówienia wtedy nie da się złożyć.
+
+### Landing page (mikawi)
+
+Strona mikawi dla właścicieli lokali leży w `landing/` – czysty HTML i CSS, bez PHP i bazy.
+Acai Cup i Burger Builder są na niej przykładami (demo). Sekcje: przykłady i informacja, że konfigurator
+powstanie do każdego menu, „Jak to działa”, korzyści, miejsce na film, kontakt.
+
+- XAMPP: <http://localhost/ACAI/landing/>. Przyciski demo prowadzą do <http://localhost/ACAI/public/>
+  i <http://localhost/BURGER/public/> (Burger Builder skopiowany do `htdocs\BURGER`, jak w `BURGER/README.md`).
+  Bez serwera wystarczy otworzyć `landing/index.html` w przeglądarce – nie zadziałają tylko przyciski demo.
+- Adresy aplikacji zmienia się w jednym miejscu: `landing/assets/js/links.js`.
+- **Kontakt:** e-mail i telefon są w `landing/index.html` w sekcji `#kontakt` i w stopce (komentarz `TODO`).
+- **Film (shorts):** wrzuć plik `landing/assets/video/short.mp4` (pionowy, 9:16) – `short.js` sam zamieni
+  zaślepkę na odtwarzacz. Do tego czasu przeglądarka zgłasza 404 dla tego pliku i pokazuje zaślepkę.
+  Film z YouTube zamiast pliku: `<iframe>` w miejsce `<video>` i `frame-src https://www.youtube-nocookie.com`
+  w CSP w `landing/.htaccess`.
+- `landing/.htaccess` wpuszcza ruch do `landing/` mimo blokady z `.htaccess` w katalogu projektu
+  i ustawia własne CSP (tylko własne pliki i Google Fonts).
+- Na serwerze landing potrzebuje własnego document root (np. katalog główny domeny wskazuje na `landing/`,
+  a aplikacje działają pod swoimi ścieżkami) – wtedy wystarczy poprawić adresy w `links.js`.
 
 ## Konta testowe
 

@@ -1,0 +1,25 @@
+# Landing page mikawi (Acai Cup + Burger Builder).
+#
+# W XAMPP plik .htaccess w katalogu projektu blokuje wszystko poza public/,
+# więc ten plik z powrotem wpuszcza ruch do landing/ (tak jak public/.htaccess).
+Require all granted
+
+# Nie pokazuj listy plików w katalogach bez index.
+Options -Indexes
+
+# Blokuj dostęp do plików ukrytych (.git, .env, .htaccess).
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Strona ładuje tylko własne pliki i czcionkę Inter z Google Fonts.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'"
+
+    <FilesMatch "\.(html|js|css)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
