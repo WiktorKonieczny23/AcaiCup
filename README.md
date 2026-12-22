@@ -9,25 +9,26 @@ obsługuje zamówienia, produkty i ceny w panelu.
 Projekt zaliczeniowy z przedmiotu *Programowanie serwisów internetowych*,
 zespół 3-osobowy (Frontend / Backend / Security-QA-DevOps). Oddanie: 20.01.2027.
 
-**Adres na serwerze:** _uzupełnić po wdrożeniu_
+**Adres na serwerze:** <https://acai.mikawi.pl> (panel: <https://acai.mikawi.pl/panel/>) ·
+strona główna serwisu: <https://mikawi.pl> · drugi wariant: <https://burger.mikawi.pl> ([BURGER/](BURGER/README.md))
 
 ## Stan prac
 
 | Etap | Zakres | Stan |
 | --- | --- | --- |
-| E1 Fundamenty | baza, `GET /api/menu.php`, konfigurator z wizualizacją, środowisko, dokumenty DevOps | gotowe lokalnie; brak wdrożenia na serwer |
+| E1 Fundamenty | baza, `GET /api/menu.php`, konfigurator z wizualizacją, środowisko, dokumenty DevOps | gotowe |
 | E2 Konfigurator i zamówienia | `src/pricing.php`, `POST /api/orders.php`, `GET /api/order-status.php`, potwierdzenie z numerem, strona „płatność online wkrótce” | gotowe lokalnie |
 | E3 Panel personelu | logowanie, role, CSRF, zamówienia, produkty, ceny, podsumowanie, `src/payments/` | gotowe lokalnie |
 | E4 Domknięcie | obsługa błędów w jednym miejscu, log poza `public/`, backup bazy | gotowe lokalnie |
 | E5 Testy | 43 testy API, testy w przeglądarce, raport bezpieczeństwa | gotowe; zostaje ręczny test na telefonie |
-| E6 Wdrożenie | instrukcja VPS, README, AI_USAGE | instrukcja gotowa; wdrożenie robi zespół |
+| E6 Wdrożenie | SEOHOST: `acai.mikawi.pl`, HTTPS, nagłówki, kopie z crona, instrukcja, README, AI_USAGE | wdrożone 17.12.2026; otwarte sprawy w [docs/wdrozenie.md](docs/wdrozenie.md), sekcja 13 |
 
 ## Technologie
 
 - **Frontend:** HTML, CSS, Bootstrap 5.3, czysty JavaScript (moduły ES), wizualizacja w SVG ze zdjęciami składników
 - **Backend:** czysty PHP 8 (bez frameworka), PDO z prepared statements
 - **Baza:** MySQL 8 (lokalnie działa też MariaDB 10.4+)
-- **Serwer:** Apache + HTTPS (Let's Encrypt)
+- **Serwer:** hosting SEOHOST (DirectAdmin, LiteSpeed, PHP 8.3) + HTTPS (Let's Encrypt); lokalnie Apache (XAMPP) albo Docker
 
 ## Struktura
 
@@ -54,12 +55,14 @@ ACAI/
 │   ├── products.php            # walidacja produktu
 │   └── payments/               # wspólny interfejs płatności (kasa, później Przelewy24)
 ├── config/                     # config.example.php (szablon), config.php (lokalny, poza Git)
-├── database/                   # schema.sql, seed.sql, migrations/001–003
-├── scripts/                    # backup.sh, restore-test.sh, acai-backup.cron
+├── database/                   # schema.sql, seed.sql, migrations/001–004
+├── scripts/                    # backup.php (cron na SEOHOST); backup.sh, restore-test.sh, acai-backup.cron (VPS)
 ├── tests/api_test.php          # automatyczne testy całej ścieżki
 ├── logs/                       # log aplikacji (tworzy się sam, poza Git)
 ├── docs/                       # baza, styl, wdrożenie, bezpieczeństwo, testy, raport
-├── .htaccess                   # XAMPP: blokuje wszystko poza public/
+├── BURGER/                     # drugi wariant: Burger Builder (ta sama struktura)
+├── LANDING/                    # strona główna mikawi.pl (statyczny HTML, linki do obu konfiguratorów)
+├── .htaccess                   # XAMPP: blokuje wszystko poza public/ (LANDING/ ma własne „Require all granted”)
 ├── docker/ + docker-compose.yml
 ├── README.md
 └── AI_USAGE.md
@@ -100,7 +103,7 @@ i pokazuje w nagłówku znacznik **„dane testowe”**. Zamówienia wtedy nie d
 | `pracownik` | `pracownik123` | pracownik | zamówienia i zmiana statusów, dostępność produktów |
 | `kierownik` | `kierownik123` | kierownik | to co pracownik + ceny, dodawanie i edycja produktów, podsumowanie sprzedaży |
 
-**Na serwerze hasła trzeba zmienić od razu po wdrożeniu** ([docs/wdrozenie.md](docs/wdrozenie.md), sekcja 3).
+**Na serwerze hasła trzeba zmienić od razu po wdrożeniu** ([docs/wdrozenie.md](docs/wdrozenie.md), sekcja 6).
 Po 5 nieudanych próbach logowania konto jest blokowane na 15 minut.
 
 ## API
@@ -144,8 +147,12 @@ php tests/api_test.php http://localhost/ACAI/public
 
 ## Kopie zapasowe
 
-`scripts/backup.sh` (mysqldump + gzip, 14 dni), uruchamiany codziennie przez cron (`scripts/acai-backup.cron`),
-oraz `scripts/restore-test.sh`, który sprawdza, że kopia się przywraca. Instrukcja: [docs/wdrozenie.md](docs/wdrozenie.md), sekcja 8.
+Na SEOHOST: `scripts/backup.php` (PDO + gzip, bez `exec`/SSH, 14 dni), uruchamiany codziennie o 3:15 przez cron
+DirectAdmin; kopie w `domains/acai.mikawi.pl/backups/`, wynik w `backups/backup.log`.
+Instrukcja i przywracanie: [docs/wdrozenie.md](docs/wdrozenie.md), sekcja 9.
+
+Na własnym serwerze VPS: `scripts/backup.sh` (mysqldump) + `scripts/acai-backup.cron` oraz `scripts/restore-test.sh`
+([docs/wdrozenie-vps.md](docs/wdrozenie-vps.md), sekcja 8).
 
 ## Dane w bazie
 
@@ -170,7 +177,7 @@ Galeria wyboru: [docs/zdjecia-produktow.html](docs/zdjecia-produktow.html).
 
 - [Baza danych – ERD](docs/baza.md)
 - [Przewodnik stylu](docs/styl.md)
-- [Wdrożenie na serwer](docs/wdrozenie.md)
+- [Wdrożenie na serwer – SEOHOST (produkcja)](docs/wdrozenie.md) · [wariant VPS](docs/wdrozenie-vps.md)
 - [Bezpieczeństwo – zagrożenia i checklista](docs/bezpieczenstwo.md)
 - [Raport bezpieczeństwa](docs/raport-bezpieczenstwa.md)
 - [Scenariusze testowe](docs/testy.md) i [wyniki testów automatycznych](docs/testy-wyniki.md)
