@@ -32,7 +32,7 @@ Klient zamawia anonimowo, więc nie przechowujemy danych osobowych klientów.
 | Z10 | **Ujawnienie szczegółów błędów** | API | `display_errors = Off`; użytkownik dostaje ogólny komunikat, szczegóły w logu poza `public/` | gotowe – `src/errors.php`, `logs/app.log` |
 | Z11 | **Clickjacking, sniffing typu** | cała strona | `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff` | gotowe – testy S3, S4 |
 | Z12 | **Utrata danych** | baza | codzienny `mysqldump` + test przywracania | gotowe – `scripts/backup.sh`, `scripts/restore-test.sh` |
-| Z13 | **Nadmierne uprawnienia do bazy** | serwer | użytkownik `burger_app` ma tylko SELECT/INSERT/UPDATE/DELETE | instrukcja w `docs/wdrozenie.md` |
+| Z13 | **Nadmierne uprawnienia do bazy** | serwer | użytkownik aplikacji (`srv131426_burger` na SEOHOST, `burger_app` na VPS) ma tylko SELECT/INSERT/UPDATE/DELETE | instrukcja w `docs/wdrozenie.md` |
 | Z14 | **Złośliwy adres zdjęcia** – kierownik (albo ktoś z jego kontem) wpisuje adres, który wstrzykuje kod do CSS/SVG albo ładuje obraz z obcego serwera | `api/admin/products.php`, `burger.js`, `app.js` | serwer przyjmuje tylko `https://images.unsplash.com/…`, `https://images.pexels.com/…` albo ścieżkę `assets/img/products/*.jpg / .png / .webp` (`filter_var` + wyrażenie regularne); CSP `img-src` wpuszcza tylko te dwa serwisy | gotowe – `src/products.php`, test X2 |
 
 ## Checklista do code review (każdy Pull Request)

@@ -197,7 +197,7 @@ Wzorce nie przepuszczają cudzysłowów, nawiasów ani `javascript:`, więc adre
 | Z10 | Szczegóły błędów | `src/errors.php`, log poza `public/` | ręcznie (503) |
 | Z11 | Clickjacking, sniffing | `X-Frame-Options: DENY`, `frame-ancestors`, `nosniff` | S3, S4 |
 | Z12 | Utrata danych | `scripts/backup.sh` + cron, `scripts/restore-test.sh` | przywrócenie kopii: 6 tabel zgodnych |
-| Z13 | Nadmierne uprawnienia do bazy | użytkownik `acai_app` tylko SELECT/INSERT/UPDATE/DELETE | instrukcja w wdrozenie.md |
+| Z13 | Nadmierne uprawnienia do bazy | użytkownik aplikacji (`srv131426_acai` na SEOHOST) tylko SELECT/INSERT/UPDATE/DELETE – od 17.12.2026 | instrukcja w wdrozenie.md |
 | Z14 | Złośliwy adres zdjęcia | walidacja w `src/products.php`, CSP `img-src` | X2 |
 
 ## 4. Ryzyka, które zostają

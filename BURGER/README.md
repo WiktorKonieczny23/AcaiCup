@@ -11,7 +11,9 @@ inna dziedzina i zasady biznesowe. Projekt zaliczeniowy z przedmiotu
 *Programowanie serwisów internetowych*, zespół 3-osobowy
 (Frontend / Backend / Security-QA-DevOps). Oddanie: 20.01.2027.
 
-**Adres na serwerze:** _uzupełnić_ · **Repozytorium:** _uzupełnić_
+**Adres na serwerze:** <https://burger.mikawi.pl> (panel: <https://burger.mikawi.pl/panel/>) ·
+strona główna serwisu: <https://mikawi.pl> ·
+**Repozytorium:** [WiktorKonieczny23/AcaiCup](https://github.com/WiktorKonieczny23/AcaiCup), katalog `BURGER/`
 
 ## Stan prac
 
@@ -22,7 +24,7 @@ inna dziedzina i zasady biznesowe. Projekt zaliczeniowy z przedmiotu
 | Panel personelu | logowanie, role, CSRF, zamówienia, produkty, ceny rozmiarów i dodatków, podsumowanie | gotowe lokalnie |
 | Domknięcie | obsługa błędów w jednym miejscu, log poza `public/`, backup bazy | gotowe lokalnie |
 | Testy | 45 testów API, testy w przeglądarce, raport bezpieczeństwa | gotowe; zostaje ręczny test na telefonie |
-| Wdrożenie | instrukcja VPS, README, AI_USAGE | instrukcja gotowa; wdrożenie robi zespół |
+| Wdrożenie | SEOHOST: `burger.mikawi.pl`, osobna baza, HTTPS, nagłówki, kopie z crona | wdrożone 17.12.2026; hasła z seeda do zmiany ([docs/wdrozenie.md](docs/wdrozenie.md)) |
 
 ## Technologie
 
@@ -58,7 +60,7 @@ BURGER/
 │   └── payments/               # wspólny interfejs płatności (kasa, później Przelewy24)
 ├── config/                     # config.example.php (szablon), config.php (lokalny, poza Git)
 ├── database/                   # schema.sql, seed.sql
-├── scripts/                    # backup.sh, restore-test.sh, burger-backup.cron
+├── scripts/                    # backup.php (cron na SEOHOST); backup.sh, restore-test.sh, burger-backup.cron (VPS)
 ├── tests/api_test.php          # automatyczne testy całej ścieżki
 ├── logs/                       # log aplikacji (tworzy się sam, poza Git)
 ├── docs/                       # projekt, użytkownicy, makiety, baza, styl, wdrożenie, bezpieczeństwo, testy, raport
@@ -104,7 +106,7 @@ i pokazuje w nagłówku znacznik **„dane testowe”**. Zamówienia wtedy nie d
 | `pracownik` | `pracownik123` | pracownik | zamówienia i zmiana statusów, dostępność produktów i dodatków |
 | `kierownik` | `kierownik123` | kierownik | to co pracownik + ceny rozmiarów i dodatków, dodawanie i edycja produktów, podsumowanie sprzedaży |
 
-**Na serwerze hasła trzeba zmienić od razu po wdrożeniu** ([docs/wdrozenie.md](docs/wdrozenie.md), sekcja 3).
+**Na serwerze hasła trzeba zmienić od razu po wdrożeniu** ([docs/wdrozenie.md](docs/wdrozenie.md)).
 Po 5 nieudanych próbach logowania konto jest blokowane na 15 minut.
 
 ## API
@@ -151,8 +153,12 @@ php tests/api_test.php http://localhost/BURGER/public
 
 ## Kopie zapasowe
 
-`scripts/backup.sh` (mysqldump + gzip, 14 dni), uruchamiany codziennie przez cron (`scripts/burger-backup.cron`),
-oraz `scripts/restore-test.sh`, który sprawdza, że kopia się przywraca. Instrukcja: [docs/wdrozenie.md](docs/wdrozenie.md), sekcja 8.
+Na SEOHOST: `scripts/backup.php` (PDO + gzip, bez `exec`/SSH, 14 dni), uruchamiany codziennie o 3:20 przez cron
+DirectAdmin; kopie w `domains/burger.mikawi.pl/backups/`, wynik w `backups/backup.log`
+([docs/wdrozenie.md](docs/wdrozenie.md)).
+
+Na własnym serwerze VPS: `scripts/backup.sh` (mysqldump) + `scripts/burger-backup.cron` oraz `scripts/restore-test.sh`
+([docs/wdrozenie-vps.md](docs/wdrozenie-vps.md), sekcja 8).
 
 ## Zasady i dane w bazie
 
@@ -188,7 +194,7 @@ o proporcjach z tabeli w `docs/zdjecia-warstw.md` + ścieżka w `layer_url`.
 - [Baza danych – ERD](docs/baza.md)
 - [Przewodnik stylu](docs/styl.md)
 - [Zdjęcia warstw – źródła i obróbka](docs/zdjecia-warstw.md)
-- [Wdrożenie na serwer](docs/wdrozenie.md)
+- [Wdrożenie na serwer – SEOHOST (produkcja)](docs/wdrozenie.md) · [wariant VPS](docs/wdrozenie-vps.md)
 - [Bezpieczeństwo – zagrożenia i checklista](docs/bezpieczenstwo.md)
 - [Raport bezpieczeństwa](docs/raport-bezpieczenstwa.md)
 - [Scenariusze testowe](docs/testy.md) i [wyniki testów automatycznych](docs/testy-wyniki.md)
