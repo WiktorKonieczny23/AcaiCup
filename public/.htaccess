@@ -25,3 +25,17 @@ Options -Indexes
         Header set Cache-Control "no-cache"
     </FilesMatch>
 </IfModule>
+
+# Wdrożenie 12.2026: HTTPS, HSTS, ukrycie wersji PHP (P5, P6).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Na localhost (XAMPP, Docker) zostaje http.
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
