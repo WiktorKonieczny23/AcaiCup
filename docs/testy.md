@@ -41,7 +41,7 @@ W układzie XAMPP dodatkowo sprawdziliśmy, że pliki poza `public/` są zabloko
 | Klient | K1–K13 | menu, zamówienie, status, walidacja składu (liczba warstw, kategoria, powtórzony topping, rozmiar), płatność online, zły JSON, zła metoda HTTP |
 | Bezpieczeństwo | K3, S1–S4, X1–X2 | manipulacja ceną, SQL injection, nagłówki, XSS w nazwie produktu, złośliwy adres zdjęcia |
 | Kontrola dostępu | A1–A2, A6–A8 | gość i pracownik nie wykonają operacji kierownika |
-| Sesje i hasła | A3–A5, A9, H1 | ten sam komunikat dla złego loginu i hasła, nowa sesja po zalogowaniu, ciasteczko HttpOnly + SameSite, wylogowanie, blokada po 5 próbach |
+| Sesje i hasła | A3–A5, A9, H1, H2 | ten sam komunikat dla złego loginu i hasła, nowa sesja po zalogowaniu, ciasteczko HttpOnly + SameSite, wylogowanie, blokada po 5 próbach, której nie zdejmuje logowanie na inne konto (H2 – dopisany 22.12.2026, jeszcze nieuruchomiony na MySQL) |
 | CSRF | C1–C2 | brak tokenu i fałszywy token → 403 |
 | Pracownik | P1–P5 | lista zamówień, zmiana statusu, niedozwolone przejście, klient widzi status, wyłączenie produktu |
 | Kierownik | M1–M7 | zmiana cen (stare zamówienia zachowują cenę), błędne ceny, produkt z duplikatem nazwy, ukrycie produktu, podsumowanie, błędna data |

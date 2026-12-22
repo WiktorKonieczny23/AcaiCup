@@ -5,7 +5,8 @@
  * Jak to działa w skrócie:
  *  1. login.php wywołuje attempt_login(): hasło sprawdza password_verify(),
  *     po sukcesie session_regenerate_id(true) nadaje NOWY identyfikator sesji,
- *     a w sesji zapisujemy id, login, rolę i losowy token CSRF.
+ *     a w sesji zapisujemy id, skrót hasha hasła i losowy token CSRF.
+ *     Rolę i to, czy konto jest aktywne, czytamy z bazy przy KAŻDYM żądaniu.
  *  2. Każdy endpoint panelu zaczyna od require_role('employee', 'manager')
  *     albo require_role('manager'). Bez tego wywołania endpoint byłby publiczny!
  *  3. Każdy endpoint, który ZMIENIA dane (POST), wywołuje też require_csrf():
@@ -18,8 +19,10 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/errors.php';
+// Funkcję db() ładuje src/bootstrap.php, od którego zaczyna się każdy endpoint.
 
 const SESSION_IDLE_SECONDS = 1800;   // wylogowanie po 30 min bezczynności
+const SESSION_MAX_SECONDS  = 43200;  // …i najpóźniej 12 godzin po zalogowaniu, nawet przy ciągłej pracy
 const LOGIN_MAX_ATTEMPTS   = 5;      // nieudane próby na jeden login…
 const LOGIN_MAX_PER_IP     = 20;     // …albo z jednego adresu IP (atak na wiele loginów)…
 const LOGIN_WINDOW_MINUTES = 15;     // …w ciągu tylu minut blokują logowanie
@@ -53,14 +56,38 @@ function start_session(): void
     $_SESSION['last_activity'] = time();
 }
 
-/** Zalogowany użytkownik ['id', 'login', 'role'] albo null. */
+/**
+ * Zalogowany użytkownik ['id', 'login', 'role'] albo null.
+ *
+ * Konto sprawdzamy w bazie przy każdym żądaniu. Dzięki temu wyłączenie konta
+ * i zmiana hasła od razu kończą otwarte sesje, a zmiana roli działa natychmiast.
+ */
 function current_user(): ?array
 {
     start_session();
     if (!isset($_SESSION['user_id'])) {
         return null;
     }
-    return ['id' => (int) $_SESSION['user_id'], 'login' => $_SESSION['login'], 'role' => $_SESSION['role']];
+
+    $stmt = db()->prepare('SELECT id, login, password_hash, role, is_active FROM users WHERE id = ?');
+    $stmt->execute([(int) $_SESSION['user_id']]);
+    $user = $stmt->fetch();
+
+    $valid = $user && $user['is_active']
+        && hash_equals($_SESSION['password_mark'] ?? '', password_mark($user['password_hash']))
+        && time() - ($_SESSION['login_at'] ?? 0) <= SESSION_MAX_SECONDS;
+    if (!$valid) {
+        $_SESSION = []; // koniec sesji: trzeba zalogować się ponownie
+        return null;
+    }
+
+    return ['id' => (int) $user['id'], 'login' => $user['login'], 'role' => $user['role']];
+}
+
+/** Skrót hasha hasła zapisywany w sesji: zmienia się razem z hasłem, a samego hasha nie ujawnia. */
+function password_mark(string $passwordHash): string
+{
+    return hash('sha256', $passwordHash);
 }
 
 /**
@@ -126,21 +153,32 @@ function attempt_login(PDO $pdo, string $login, string $password): array
     $stmt->execute([$login]);
     $user = $stmt->fetch();
 
-    $valid = $user && $user['is_active'] && password_verify($password, $user['password_hash']);
+    if ($user) {
+        $passwordOk = password_verify($password, $user['password_hash']);
+    } else {
+        // Nieznany login: liczymy hash na darmo, żeby odpowiedź trwała tyle samo co przy złym haśle.
+        password_hash('nieznany login', PASSWORD_DEFAULT);
+        $passwordOk = false;
+    }
+
+    $valid = $user && $user['is_active'] && $passwordOk;
     if (!$valid) {
         $pdo->prepare('INSERT INTO login_attempts (login, ip) VALUES (?, ?)')->execute([substr($login, 0, 40), $ip]);
         // Ten sam komunikat dla złego loginu i złego hasła – nie zdradzamy, które konta istnieją.
         throw new AppError('INVALID_CREDENTIALS', 'Nieprawidłowy login lub hasło.', 401);
     }
 
-    // 3. Sukces: czyścimy licznik prób tego loginu i tego adresu, zapisujemy datę logowania.
-    $pdo->prepare('DELETE FROM login_attempts WHERE login = ? OR ip = ?')->execute([$login, $ip]);
+    // 3. Sukces: czyścimy licznik prób TYLKO tego loginu, zapisujemy datę logowania.
+    // Nie kasujemy prób po adresie IP: inaczej pracownik, logując się na swoje konto,
+    // zerowałby też licznik zgadywania hasła kierownika.
+    $pdo->prepare('DELETE FROM login_attempts WHERE login = ?')->execute([$login]);
     $pdo->prepare('UPDATE users SET last_login_at = NOW() WHERE id = ?')->execute([$user['id']]);
 
     // Gdy PHP ma nowszy algorytm haszowania, przy okazji przeliczamy hash.
     if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
+        $user['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
         $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
-            ->execute([password_hash($password, PASSWORD_DEFAULT), $user['id']]);
+            ->execute([$user['password_hash'], $user['id']]);
     }
 
     // 4. Nowa sesja: stary identyfikator przestaje działać (ochrona przed przejęciem sesji).
@@ -148,8 +186,8 @@ function attempt_login(PDO $pdo, string $login, string $password): array
     session_regenerate_id(true);
     $_SESSION = [
         'user_id'       => (int) $user['id'],
-        'login'         => $user['login'],
-        'role'          => $user['role'],
+        'password_mark' => password_mark($user['password_hash']),
+        'login_at'      => time(),
         'last_activity' => time(),
         'csrf_token'    => bin2hex(random_bytes(32)),
     ];

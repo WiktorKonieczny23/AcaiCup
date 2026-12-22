@@ -4,7 +4,7 @@ Stan na 11.12.2026. Raport opiera się na analizie zagrożeń z
 [bezpieczenstwo.md](bezpieczenstwo.md) i na testach automatycznych z [testy.md](testy.md).
 
 **Wynik:** wszystkie 14 zagrożeń z analizy ma zabezpieczenie w kodzie, a 45 testów API przechodzi.
-Podczas prac znaleźliśmy i poprawiliśmy 3 realne problemy (sekcja 1). Sekcja 2 pokazuje
+Podczas prac znaleźliśmy i poprawiliśmy 3 realne problemy (sekcja 1), a w przeglądzie z 22.12.2026 kolejne 3 (nr 4–6). Sekcja 2 pokazuje
 zabezpieczenia w formie „przed / po”: **przed** to typowy błędny kod, który łatwo napisać,
 **po** to fragment z naszej aplikacji.
 
@@ -15,6 +15,9 @@ zabezpieczenia w formie „przed / po”: **przed** to typowy błędny kod, któ
 | 1 | W XAMPP cały projekt leży w `htdocs`, więc dało się pobrać `logs/app.log` i `database/seed.sql` (hashe haseł) | XAMPP | wyciek logów i hashy | `.htaccess` w katalogu projektu blokuje wszystko, `public/.htaccess` wpuszcza tylko `public/` | ręcznie: 403 dla 6 plików |
 | 2 | `?code[]=x` (tablica zamiast tekstu) wywoływał ostrzeżenie PHP i błąd 500 | `api/order-status.php`, `api/admin/orders.php` | ujawnienie, że coś się psuje; śmieci w logu | sprawdzenie `is_string()` przed użyciem parametru | ręcznie: 400 `INVALID_CODE` |
 | 3 | Brak limitu prób logowania – hasło dało się zgadywać bez końca | `api/admin/login.php` | przejęcie konta kierownika | tabela `login_attempts`: 5 prób na login i 20 na IP w 15 minut | H1 |
+| 4 | Udane logowanie kasowało nieudane próby z całego adresu IP, więc pracownik mógł bez blokady zgadywać hasło kierownika | `src/auth.php` | przejęcie konta kierownika | kasowane są tylko próby na zalogowany login (22.12.2026) | H2 |
+| 5 | Wyłączenie konta, zmiana hasła lub roli nie działały na otwartą sesję | `src/auth.php` | dostęp mimo odebrania uprawnień | konto sprawdzane w bazie przy każdym żądaniu, sesja najwyżej 12 h (22.12.2026) | skrypt lokalny |
+| 6 | Dla nieistniejącego loginu odpowiedź była dużo szybsza | `src/auth.php` | odgadnięcie, które konta istnieją | hash liczony także dla nieznanego loginu (22.12.2026) | skrypt lokalny |
 
 ## 2. Zabezpieczenia „przed / po”
 
@@ -141,7 +144,8 @@ if (md5($password) === $user['password']) { … }   // md5 łamie się w sekundy
 
 **Po** (`src/auth.php`):
 ```php
-$valid = $user && $user['is_active'] && password_verify($password, $user['password_hash']);
+$passwordOk = password_verify($password, $user['password_hash']);   // dla nieznanego loginu: password_hash() na darmo
+$valid = $user && $user['is_active'] && $passwordOk;
 if (!$valid) {
     $pdo->prepare('INSERT INTO login_attempts (login, ip) VALUES (?, ?)')->execute([…]);
     throw new AppError('INVALID_CREDENTIALS', 'Nieprawidłowy login lub hasło.', 401);
@@ -191,8 +195,8 @@ Wzorce nie przepuszczają cudzysłowów, nawiasów ani `javascript:`, więc adre
 | Z4 | Nieprawidłowy skład | `src/pricing.php` + `UNIQUE` w `order_items` | K5–K9 |
 | Z5 | Kontrola dostępu | `require_role()` w każdym endpoincie panelu | A1, A2, A6–A8 |
 | Z6 | CSRF | token w sesji + nagłówek, `SameSite=Strict` | C1, C2 |
-| Z7 | Słabe hasła, zgadywanie | `password_hash` / `password_verify`, limit prób | A3, H1 |
-| Z8 | Przejęcie sesji | `session_regenerate_id(true)`, HttpOnly, Secure (HTTPS), timeout | A4, A5, A9 |
+| Z7 | Słabe hasła, zgadywanie | `password_hash` / `password_verify`, limit prób | A3, H1, H2 |
+| Z8 | Przejęcie sesji | `session_regenerate_id(true)`, HttpOnly, Secure (HTTPS), timeout, sprawdzanie konta w bazie | A4, A5, A9 |
 | Z9 | Wyciek konfiguracji | `config.php` w `.gitignore`, document root = `public/`, `.htaccess` w XAMPP | ręcznie (403) |
 | Z10 | Szczegóły błędów | `src/errors.php`, log poza `public/` | ręcznie (503) |
 | Z11 | Clickjacking, sniffing | `X-Frame-Options: DENY`, `frame-ancestors`, `nosniff` | S3, S4 |

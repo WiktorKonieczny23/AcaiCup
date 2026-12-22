@@ -56,7 +56,6 @@ w razie potrzeby zmienia się je w DirectAdmin (Bazy danych → użytkownik → 
 
 Po imporcie `seed.sql` w bazie są konta `pracownik` / `pracownik123` i `kierownik` / `kierownik123`.
 **Hasła trzeba zmienić od razu** – procedura bez SSH: [docs/wdrozenie.md](../../docs/wdrozenie.md), sekcja 6.
-Stan 17.12.2026: **jeszcze niezmienione**.
 
 ## Kopia zapasowa
 

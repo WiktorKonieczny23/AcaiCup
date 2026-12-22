@@ -1,7 +1,7 @@
 # Wdrożenie na serwer – SEOHOST (DirectAdmin)
 
 Instrukcja dla **produkcji**: hosting współdzielony SEOHOST, na którym działają trzy części serwisu
-mikawi: landing page, Acai Cup i Burger Builder. Stan na **17.12.2026**.
+mikawi: landing page, Acai Cup i Burger Builder. Stan na **22.12.2026**.
 
 Instrukcja dla własnego serwera VPS (Ubuntu, Apache, SSH) jest w [wdrozenie-vps.md](wdrozenie-vps.md).
 Nie dotyczy naszego hostingu, zostaje jako alternatywa.
@@ -239,12 +239,12 @@ Przy szybkiej serii zapytań LiteSpeed odpowiada chwilowo `429 Too Many Requests
 | --- | --- | --- |
 | 24–25.11.2026 | Acai Cup pod `srv131426.seohost.com.pl`, potem `mikawi.pl`; migracje 001–004 | jedna aplikacja w `domains/mikawi.pl` |
 | 17.12.2026 | Podział na trzy adresy: landing `mikawi.pl`, Acai Cup `acai.mikawi.pl`, Burger `burger.mikawi.pl`; baza `srv131426_burger`; przekierowania; HSTS i ukrycie `X-Powered-By`; uprawnienia baz ograniczone do `SELECT/INSERT/UPDATE/DELETE`; codzienne kopie z crona; `config.php` 600 | stare pliki Acai Cup w `domains/mikawi.pl/stary-acai-20261217/` (do usunięcia po okresie obserwacji) |
+| 22.12.2026 | Poprawki logowania i sesji: nowy `src/auth.php` w Acai Cup i Burger Builder (U1, U2, U5) | bez zmian w bazie; pełna kopia `backup-Dec-22-2026-1.tar.zst`; stare pliki w `~/kopia-auth-20261222/` |
 
-### Otwarte sprawy (stan 17.12.2026)
+### Otwarte sprawy (stan 22.12.2026)
 
 | # | Sprawa | Waga |
 | --- | --- | --- |
-| P1 | sprawdzić, czy hasła kont Acai Cup zostały zmienione; zmienić hasła z seeda w Burger Builder | krytyczna |
 | P4 | limit zamówień z jednego adresu IP (`005_limit_zamowien.sql` + zmiany PHP) – nie wgrany | średnia |
 | – | test przywracania kopii z crona na osobnej bazie | średnia |
 | – | weryfikacja dwuetapowa w DirectAdmin – wyłączona | średnia |

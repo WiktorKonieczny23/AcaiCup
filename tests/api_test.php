@@ -521,7 +521,21 @@ scenario('H1', 'hasła', '6. nieudana próba logowania w 15 minut', '429 TOO_MAN
     return is_error($attacker->post('/api/admin/login.php', ['login' => $login, 'password' => 'kolejna'], false), 429, 'TOO_MANY_ATTEMPTS');
 });
 
-// Sprzątanie: anulujemy zamówienia testowe (udane logowanie czyści też licznik prób z tego IP).
+scenario('H2', 'hasła', 'Udane logowanie pracownika nie zdejmuje blokady z innego konta', '200, potem nadal 429 TOO_MANY_ATTEMPTS', function () use ($base) {
+    $attacker = new Client($base);
+    $login = 'blokada_' . random_int(10000, 99999);
+    for ($i = 0; $i < 5; $i++) {
+        $attacker->post('/api/admin/login.php', ['login' => $login, 'password' => 'zgaduje' . $i], false);
+    }
+    $employeeLogin = (new Client($base))->login('pracownik', 'pracownik123');
+    $after = $attacker->post('/api/admin/login.php', ['login' => $login, 'password' => 'kolejna'], false);
+    return [$employeeLogin[0] === 200 && $after[0] === 429, described($employeeLogin) . ', potem ' . described($after)];
+});
+
+// Uwaga: jedno uruchomienie zostawia ponad 10 nieudanych prób z tego adresu IP, a limit to 20 na 15 minut.
+// Kolejne uruchomienie: po 15 minutach albo po wyczyszczeniu tabeli login_attempts w LOKALNEJ bazie.
+
+// Sprzątanie: anulujemy zamówienia testowe.
 $cleaner = new Client($base);
 $cleaner->login('pracownik', 'pracownik123');
 $all = $cleaner->get('/api/admin/orders.php?status=all')[1]['data']['orders'] ?? [];

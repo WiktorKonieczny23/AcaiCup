@@ -24,7 +24,7 @@ strona główna serwisu: <https://mikawi.pl> ·
 | Panel personelu | logowanie, role, CSRF, zamówienia, produkty, ceny rozmiarów i dodatków, podsumowanie | gotowe lokalnie |
 | Domknięcie | obsługa błędów w jednym miejscu, log poza `public/`, backup bazy | gotowe lokalnie |
 | Testy | 45 testów API, testy w przeglądarce, raport bezpieczeństwa | gotowe; zostaje ręczny test na telefonie |
-| Wdrożenie | SEOHOST: `burger.mikawi.pl`, osobna baza, HTTPS, nagłówki, kopie z crona | wdrożone 17.12.2026; hasła z seeda do zmiany ([docs/wdrozenie.md](docs/wdrozenie.md)) |
+| Wdrożenie | SEOHOST: `burger.mikawi.pl`, osobna baza, HTTPS, nagłówki, kopie z crona | wdrożone 17.12.2026 ([docs/wdrozenie.md](docs/wdrozenie.md)) |
 
 ## Technologie
 
