@@ -51,7 +51,7 @@ Każdy scenariusz: kto, co robi krok po kroku, czego się spodziewa i gdzie to j
 3. W kroku „Ser i warzywa” wybiera cheddar, sałatę i pomidor, potem ketchup w kroku „Sosy”.
 4. W kroku „Dodatki” dokłada bekon (+5 zł).
 5. Na podsumowaniu wybiera „Przy kasie” i klika „Złóż zamówienie”.
-6. Widzi duży numer, np. **B-042**, i status „Przyjęte”.
+6. Widzi duży numer, np. **BA-042**, i status „Przyjęte”.
 
 **Oczekiwany wynik:** zamówienie zapisane w bazie z ceną policzoną przez serwer (31 + 5 = 36 zł), klient zna numer.
 **Kod:** `app.js` → `api/orders.php` → `src/pricing.php` → `src/orders.php`.

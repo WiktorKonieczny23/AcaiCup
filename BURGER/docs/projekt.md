@@ -49,7 +49,7 @@ Opis użytkowników (klient, pracownik, kierownik) i scenariuszy krok po kroku:
 | F6 | Cena = cena rozmiaru + suma dodatków | `src/pricing.php` |
 | F7 | Na żywo: „rozbity” podgląd burgera z wyciętych zdjęć, cena, kcal, białko, węglowodany, tłuszcz, alergeny | `app.js`, `burger.js`, `assets/img/layers/` |
 | F8 | Produkty i dodatki niedostępne są wyszarzone i nie da się ich zamówić | `api/menu.php`, `src/pricing.php` |
-| F9 | Zamówienie anonimowe z numerem do odbioru (np. B-042) | `api/orders.php`, `src/orders.php` |
+| F9 | Zamówienie anonimowe z numerem do odbioru (np. BA-042) | `api/orders.php`, `src/orders.php` |
 | F10 | Płatność „przy kasie” zapisuje zamówienie; „online” pokazuje stronę „wkrótce” i nic nie zapisuje | `src/payments/`, `platnosc-wkrotce.html` |
 | F11 | Klient sprawdza status po numerze | `api/order-status.php` |
 | F12 | Statusy: new → preparing → ready → collected, anulowanie przed odbiorem; każda zmiana w historii | `STATUS_FLOW`, `order_status_log` |
@@ -141,6 +141,7 @@ z tokenem zwróconym przez `login.php` albo `me.php`. Lista endpointów: [README
 | 409 | `PAYMENT_UNAVAILABLE`, `PRODUCT_UNAVAILABLE`, `EXTRA_UNAVAILABLE`, `STATUS_NOT_ALLOWED`, `PRODUCT_EXISTS` | operacja niemożliwa w obecnym stanie |
 | 413 | `BODY_TOO_LARGE` | za duże żądanie |
 | 429 | `TOO_MANY_ATTEMPTS` | blokada logowania na 15 min |
+| 429 | `TOO_MANY_ORDERS` | ponad 10 zamówień na godzinę z jednego adresu IP |
 | 500 / 503 | `SERVER_ERROR`, `DB_UNAVAILABLE` | błąd serwera; szczegóły tylko w logu |
 
 ### 7.4 Najważniejsze endpointy – żądanie i odpowiedź
@@ -172,7 +173,7 @@ Odpowiedź `201`:
 
 ```json
 {"ok": true, "data": {
-  "order_code": "B-042", "status": "new", "status_label": "Przyjęte",
+  "order_code": "BA-042", "status": "new", "status_label": "Przyjęte",
   "total_price": 36.0, "payment_method": "cash", "payment_status": "pending", "redirect_url": null,
   "size": "D", "items": [{"slot": "bun_1", "name": "Bułka z sezamem"}, {"slot": "patty_1", "name": "Wołowina 100%"}, "..."],
   "extras": ["Bekon"], "nutrition": {"kcal": 0, "protein_g": 0, "carbs_g": 0, "fat_g": 0}, "allergens": ["..."]
@@ -183,10 +184,10 @@ Odpowiedź `201`:
 Cena z przeglądarki, nawet jeśli przyjdzie, jest ignorowana. Wartości w `nutrition` w przykładzie
 są zastąpione zerami – serwer liczy je z bazy.
 
-**`GET /api/order-status.php?code=B-042`** – status dla klienta
+**`GET /api/order-status.php?code=BA-042`** – status dla klienta
 
 ```json
-{"ok": true, "data": {"order_code": "B-042", "status": "preparing", "status_label": "W przygotowaniu",
+{"ok": true, "data": {"order_code": "BA-042", "status": "preparing", "status_label": "W przygotowaniu",
   "payment_method": "cash", "payment_status": "pending", "total_price": 36.0,
   "created_at": "2026-12-11 12:10:02", "updated_at": "2026-12-11 12:12:40"}}
 ```

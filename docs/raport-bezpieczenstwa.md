@@ -18,6 +18,7 @@ zabezpieczenia w formie „przed / po”: **przed** to typowy błędny kod, któ
 | 4 | Udane logowanie kasowało nieudane próby z całego adresu IP, więc pracownik mógł bez blokady zgadywać hasło kierownika | `src/auth.php` | przejęcie konta kierownika | kasowane są tylko próby na zalogowany login (22.12.2026) | H2 |
 | 5 | Wyłączenie konta, zmiana hasła lub roli nie działały na otwartą sesję | `src/auth.php` | dostęp mimo odebrania uprawnień | konto sprawdzane w bazie przy każdym żądaniu, sesja najwyżej 12 h (22.12.2026) | skrypt lokalny |
 | 6 | Dla nieistniejącego loginu odpowiedź była dużo szybsza | `src/auth.php` | odgadnięcie, które konta istnieją | hash liczony także dla nieznanego loginu (22.12.2026) | skrypt lokalny |
+| 7 | Brak limitu zamówień i tylko 22 000 numerów: skrypt mógł zasypać kuchnię i zużyć numery | `api/orders.php`, `src/orders.php` | zablokowanie zamawiania | limit 10 zamówień na godzinę z adresu IP, numer z dwóch liter i trzech cyfr (22.12.2026) | skrypt lokalny |
 
 ## 2. Zabezpieczenia „przed / po”
 
@@ -33,8 +34,8 @@ $result = $pdo->query("SELECT * FROM orders WHERE order_code = '$code'");
 
 **Po** (`public/api/order-status.php`):
 ```php
-if (!preg_match('/^[A-Z]-[0-9]{3}$/', $code)) {
-    throw new AppError('INVALID_CODE', 'Podaj numer zamówienia w formacie A-123.');
+if (!preg_match('/^[A-Z]{1,2}-[0-9]{3}$/', $code)) {
+    throw new AppError('INVALID_CODE', 'Podaj numer zamówienia w formacie AB-123.');
 }
 $stmt = db()->prepare('SELECT order_code, status, … FROM orders WHERE order_code = ?');
 $stmt->execute([$code]);

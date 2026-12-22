@@ -119,8 +119,8 @@ nagłówka `X-CSRF-Token` z tokenem z `login.php` / `me.php`.
 | Metoda | Endpoint | Dostęp | Co robi |
 | --- | --- | --- | --- |
 | GET | `/api/menu.php` | publiczny | rozmiary z cenami, 5 kategorii z zasadami wyboru i produktami, dodatki płatne; niedostępne z `"available": false` |
-| POST | `/api/orders.php` | publiczny | waliduje burgera, liczy cenę na serwerze, zapisuje zamówienie; zwraca `order_code` (201). Online → 409 `PAYMENT_UNAVAILABLE` |
-| GET | `/api/order-status.php?code=B-042` | publiczny | status zamówienia i płatności |
+| POST | `/api/orders.php` | publiczny | waliduje burgera, liczy cenę na serwerze, zapisuje zamówienie; zwraca `order_code` (201). Online → 409 `PAYMENT_UNAVAILABLE`; ponad 10 na godzinę z jednego adresu IP → 429 `TOO_MANY_ORDERS` |
+| GET | `/api/order-status.php?code=BA-042` | publiczny | status zamówienia i płatności |
 | POST | `/api/admin/login.php` | – | logowanie; zwraca rolę i token CSRF |
 | POST | `/api/admin/logout.php` | personel + CSRF | wylogowanie |
 | GET | `/api/admin/me.php` | personel | kto jest zalogowany (401, gdy nikt) |

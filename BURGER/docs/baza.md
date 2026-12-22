@@ -114,6 +114,11 @@ erDiagram
         varchar ip
         datetime attempted_at
     }
+    order_attempts {
+        int id PK
+        varchar ip
+        datetime created_at
+    }
 ```
 
 ## Najważniejsze decyzje
@@ -146,3 +151,6 @@ erDiagram
 - **`login_attempts`** – nieudane logowania. Blokada po 5 próbach na login
   albo 20 z jednego IP w ciągu 15 minut. Tabela nie ma klucza obcego do `users`, bo zapisujemy
   też próby na nieistniejące loginy.
+- **`order_attempts`** (migracja 001) – adres IP i czas zamówień z ostatniej godziny, do limitu 10 zamówień
+  na godzinę. Starsze wiersze kasuje aplikacja przy kolejnym zamówieniu, a tabela nie jest powiązana z `orders`,
+  więc nie wiadomo, z jakiego adresu przyszło konkretne zamówienie.

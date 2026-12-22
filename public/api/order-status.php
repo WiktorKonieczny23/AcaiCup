@@ -1,6 +1,6 @@
 <?php
 /**
- * GET /api/order-status.php?code=K-042  (zadanie 27, BE)
+ * GET /api/order-status.php?code=KA-042  (zadanie 27, BE)
  *
  * Publiczny podgląd statusu zamówienia po numerze do odbioru.
  * Ekran potwierdzenia odpytuje go co kilkanaście sekund, żeby klient
@@ -16,9 +16,9 @@ require_method('GET');
 
 $code = $_GET['code'] ?? '';
 $code = is_string($code) ? strtoupper(trim($code)) : ''; // ?code[]=… to tablica, nie tekst
-// Format numeru: litera, myślnik, trzy cyfry. Inne wartości odrzucamy od razu.
-if (!preg_match('/^[A-Z]-[0-9]{3}$/', $code)) {
-    throw new AppError('INVALID_CODE', 'Podaj numer zamówienia w formacie A-123.');
+// Format numeru: dwie litery (w starszych zamówieniach jedna), myślnik, trzy cyfry. Resztę odrzucamy od razu.
+if (!preg_match('/^[A-Z]{1,2}-[0-9]{3}$/', $code)) {
+    throw new AppError('INVALID_CODE', 'Podaj numer zamówienia w formacie AB-123.');
 }
 
 $stmt = db()->prepare(

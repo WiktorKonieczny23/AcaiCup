@@ -34,6 +34,7 @@ Klient zamawia anonimowo, więc nie przechowujemy danych osobowych klientów.
 | Z12 | **Utrata danych** | baza | codzienny `mysqldump` + test przywracania | gotowe – `scripts/backup.sh`, `scripts/restore-test.sh` |
 | Z13 | **Nadmierne uprawnienia do bazy** | serwer | użytkownik aplikacji (`srv131426_burger` na SEOHOST, `burger_app` na VPS) ma tylko SELECT/INSERT/UPDATE/DELETE | instrukcja w `docs/wdrozenie.md` |
 | Z14 | **Złośliwy adres zdjęcia** – kierownik (albo ktoś z jego kontem) wpisuje adres, który wstrzykuje kod do CSS/SVG albo ładuje obraz z obcego serwera | `api/admin/products.php`, `burger.js`, `app.js` | serwer przyjmuje tylko `https://images.unsplash.com/…`, `https://images.pexels.com/…` albo ścieżkę `assets/img/products/*.jpg / .png / .webp` (`filter_var` + wyrażenie regularne); CSP `img-src` wpuszcza tylko te dwa serwisy | gotowe – `src/products.php`, test X2 |
+| Z15 | **Zalewanie zamówieniami i zgadywanie numerów** | `POST /api/orders.php`, `GET /api/order-status.php` | limit 10 zamówień na godzinę z adresu IP (`order_attempts`); numer z dwóch liter i trzech cyfr (462 000 możliwości zamiast 22 000) | gotowe – na serwerze od 22.12.2026 (migracja 001) |
 
 ## Checklista do code review (każdy Pull Request)
 

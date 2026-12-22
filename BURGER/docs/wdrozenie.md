@@ -30,8 +30,8 @@ Instrukcja dla własnego serwera VPS: [wdrozenie-vps.md](wdrozenie-vps.md).
 (`sizes`, `products`, `orders`, `users`…) i zaczyna się od `DROP TABLE IF EXISTS` – import do bazy
 Acai Cup skasowałby jej dane.
 
-Burger nie ma jeszcze migracji. Gdy zmieni się struktura bazy działającej na serwerze, dopisujemy plik
-`database/migrations/001_….sql` i uruchamiamy go raz (po kopii) – nigdy ponownie `schema.sql`.
+Strukturę bazy działającej na serwerze zmieniamy tylko plikami z `database/migrations/`, każdy raz i po kopii – nigdy
+ponownie `schema.sql`. Migracja `001_limit_zamowien.sql` jest wgrana od 22.12.2026.
 
 ## `config/config.php`
 

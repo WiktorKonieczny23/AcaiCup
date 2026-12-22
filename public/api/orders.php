@@ -12,10 +12,12 @@
  * Kolejność:
  *  1. price_order()      – walidacja składu i cena liczona z bazy (src/pricing.php),
  *  2. payment_gateway()  – czy wybrana płatność jest dostępna (src/payments/),
- *  3. create_order()     – zapis w jednej transakcji z numerem do odbioru (src/orders.php),
+ *  3. reserve_order_slot(), create_order() – limit zamówień z adresu IP, potem zapis w jednej
+ *                          transakcji z numerem do odbioru (src/orders.php),
  *  4. $gateway->start()  – rozpoczęcie płatności (przy kasie: nic do zrobienia).
  *
- * Odpowiedź 201: {"ok": true, "data": {"order_code": "K-042", "total_price": 28.0, ...}}
+ * Odpowiedź 201: {"ok": true, "data": {"order_code": "KA-042", "total_price": 28.0, ...}}
+ * Za dużo zamówień z jednego adresu IP: 429 TOO_MANY_ORDERS.
  * Płatność online (na razie wyłączona): 409 PAYMENT_UNAVAILABLE i zamówienie NIE jest zapisywane.
  */
 
@@ -40,8 +42,14 @@ if (!$gateway->isAvailable()) {
     throw new AppError('PAYMENT_UNAVAILABLE', 'Płatność online będzie dostępna wkrótce. Wybierz płatność przy kasie.', 409);
 }
 
-// 3. Zapis.
-$order = create_order($pdo, $priced, $gateway->code());
+// 3. Limit z jednego adresu IP i zapis. Liczą się tylko zamówienia, które naprawdę powstały.
+$slotId = reserve_order_slot($pdo);
+try {
+    $order = create_order($pdo, $priced, $gateway->code());
+} catch (Throwable $e) {
+    release_order_slot($pdo, $slotId);
+    throw $e;
+}
 
 // 4. Start płatności (dla Przelewy24 tu pojawi się adres bramki w redirect_url).
 $payment = $gateway->start($order);

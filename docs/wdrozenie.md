@@ -85,7 +85,8 @@ uprawnieniami jak wyżej i wygenerowanym hasłem. Import `schema.sql`, potem `se
 baza → **Import** (import robi DirectAdmin, nie użytkownik aplikacji, więc ograniczone uprawnienia nie przeszkadzają).
 
 **Migracje na działającej bazie:** najpierw kopia (sekcja 9), potem tylko brakujące pliki z `database/migrations/`
-po kolei, tą samą drogą (Import) albo w phpMyAdmin → zakładka SQL. Na Acai Cup wgrane są migracje **001–004**.
+po kolei, tą samą drogą (Import) albo w phpMyAdmin → zakładka SQL. Stan 22.12.2026: na Acai Cup wgrane są migracje **001–005**, na Burger Builder **001** (`BURGER/database/migrations/`).
+Migrację uruchamiamy zawsze przed nowymi plikami PHP. Przy imporcie w DirectAdmin nie zaznaczamy czyszczenia bazy.
 
 ## 5. Konfiguracja `config/config.php`
 
@@ -240,12 +241,12 @@ Przy szybkiej serii zapytań LiteSpeed odpowiada chwilowo `429 Too Many Requests
 | 24–25.11.2026 | Acai Cup pod `srv131426.seohost.com.pl`, potem `mikawi.pl`; migracje 001–004 | jedna aplikacja w `domains/mikawi.pl` |
 | 17.12.2026 | Podział na trzy adresy: landing `mikawi.pl`, Acai Cup `acai.mikawi.pl`, Burger `burger.mikawi.pl`; baza `srv131426_burger`; przekierowania; HSTS i ukrycie `X-Powered-By`; uprawnienia baz ograniczone do `SELECT/INSERT/UPDATE/DELETE`; codzienne kopie z crona; `config.php` 600 | stare pliki Acai Cup w `domains/mikawi.pl/stary-acai-20261217/` (do usunięcia po okresie obserwacji) |
 | 22.12.2026 | Poprawki logowania i sesji: nowy `src/auth.php` w Acai Cup i Burger Builder (U1, U2, U5) | bez zmian w bazie; pełna kopia `backup-Dec-22-2026-1.tar.zst`; stare pliki w `~/kopia-auth-20261222/` |
+| 22.12.2026 | Limit 10 zamówień na godzinę z adresu IP i numery z dwóch liter (U3) w Acai Cup i Burger Builder: tabela `order_attempts`, `src/orders.php`, `api/orders.php`, `api/order-status.php` | pełna kopia `backup-Dec-22-2026-2.tar.zst`; stare pliki w `~/kopia-u3-20261222/` |
 
 ### Otwarte sprawy (stan 22.12.2026)
 
 | # | Sprawa | Waga |
 | --- | --- | --- |
-| P4 | limit zamówień z jednego adresu IP (`005_limit_zamowien.sql` + zmiany PHP) – nie wgrany | średnia |
 | – | test przywracania kopii z crona na osobnej bazie | średnia |
 | – | weryfikacja dwuetapowa w DirectAdmin – wyłączona | średnia |
 | – | adres startowy kiosku → `https://acai.mikawi.pl/` | niska |

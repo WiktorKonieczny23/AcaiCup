@@ -14,6 +14,7 @@ wystarczy krótki opis.
 | 2026-11-10 | cały zespół | Claude (Anthropic) | podmiana zdjęć: 4 bazy acai na zdjęcia zespołu, wycinki samej tekstury (bez misek, talerzy, miarki) dla granoli, musli, banana, mango, czekolady i białka; migracja 002 | _do uzupełnienia: kto sprawdził_ |
 | 2026-11-24 | cały zespół | Claude (Anthropic) | etapy E2–E6: `src/pricing.php`, `src/orders.php`, `src/auth.php`, `src/errors.php`, `src/payments/`, endpointy `api/orders.php`, `api/order-status.php` i `api/admin/*`, ekrany potwierdzenia i „wkrótce”, panel personelu (`panel/`, `panel.js`), migracja 003, skrypty backupu, `tests/api_test.php`, raport bezpieczeństwa, instrukcja wdrożenia, dokument „Acai Cup – jak działa aplikacja” | Claude uruchomił 43 testy API (Apache + PHP 8.3 + MariaDB) i testy w przeglądarce. _Do uzupełnienia: kto przejrzał który plik, wynik próby obrony (zadanie 53)_ |
 | 2026-12-22 | Wiktor / Security-QA-DevOps | Claude (Anthropic) | przegląd bezpieczeństwa kodu i serwera; poprawki w `src/auth.php` (limit prób, unieważnianie sesji, stały czas logowania), test H2 | testy przed/po na SQLite i przez HTTP; _do uzupełnienia: kto przejrzał zmianę_ |
+| 2026-12-22 | Wiktor / Security-QA-DevOps | Claude (Anthropic) | limit zamówień z adresu IP (tabela `order_attempts`, migracja 005) i numery z dwóch liter w `src/orders.php`, `api/orders.php`, `api/order-status.php` | `api_test.php` i osobny test limitu na SQLite; _do uzupełnienia: kto przejrzał zmianę_ |
 
 ## Zasady
 

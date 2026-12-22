@@ -192,11 +192,11 @@ scenario('K1', 'klient', 'Menu: rozmiary, 5 kategorii, dodatki płatne', '200, S
 });
 
 $order = null;
-scenario('K2', 'klient', 'Zamówienie Double z bekonem, płatność przy kasie', '201, numer A-123, cena = Double + bekon', function () use ($guest, $validOrder, $sizes, $extrasMenu, &$order, &$createdOrders) {
+scenario('K2', 'klient', 'Zamówienie Double z bekonem, płatność przy kasie', '201, numer AB-123, cena = Double + bekon', function () use ($guest, $validOrder, $sizes, $extrasMenu, &$order, &$createdOrders) {
     $response = $guest->post('/api/orders.php', $validOrder('D', ['bacon']));
     $order = $response[1]['data'] ?? null;
     $expected = $sizes['D']['price'] + $extrasMenu['bacon']['price'];
-    $ok = $response[0] === 201 && preg_match('/^[A-Z]-\d{3}$/', $order['order_code'] ?? '') && abs($order['total_price'] - $expected) < 0.001
+    $ok = $response[0] === 201 && preg_match('/^[A-Z]{2}-\d{3}$/', $order['order_code'] ?? '') && abs($order['total_price'] - $expected) < 0.001
         && count(array_filter($order['items'], fn ($i) => str_starts_with($i['slot'], 'patty_'))) === 2;
     if ($order) $createdOrders[] = $order['order_code'];
     return [(bool) $ok, described($response) . ', ' . ($order['order_code'] ?? '?') . ', ' . ($order['total_price'] ?? '?') . ' zł'];
@@ -525,6 +525,7 @@ scenario('H2', 'hasła', 'Udane logowanie pracownika nie zdejmuje blokady z inne
 
 // Uwaga: jedno uruchomienie zostawia ponad 10 nieudanych prób z tego adresu IP, a limit to 20 na 15 minut.
 // Kolejne uruchomienie: po 15 minutach albo po wyczyszczeniu tabeli login_attempts w LOKALNEJ bazie.
+// Składa też do 5 zamówień, a limit to 10 na godzinę: najwyżej dwa uruchomienia na godzinę (albo wyczyść order_attempts).
 
 // Sprzątanie: anulujemy zamówienia testowe.
 $cleaner = new Client($base);

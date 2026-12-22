@@ -3,7 +3,7 @@
  * Zapis zamówień i zmiany statusów.
  *
  * Wywołują:
- *  - public/api/orders.php              → create_order()
+ *  - public/api/orders.php              → reserve_order_slot(), create_order()
  *  - public/api/admin/order-status.php  → change_order_status()
  *  - public/api/order-status.php i panel → ORDER_STATUSES (nazwy statusów)
  */
@@ -34,13 +34,56 @@ const STATUS_FLOW = [
 ];
 
 /**
- * Losuje numer do odbioru w formacie litera-trzy cyfry, np. "B-042".
+ * Limit zamówień z jednego adresu IP w ostatnich 60 minutach. Chroni przed skryptem, który
+ * zasypałby kuchnię zamówieniami i zużył numery. Kiosk i klienci na Wi-Fi lokalu mogą mieć
+ * wspólny adres, więc limit nie może być zbyt niski.
+ */
+const ORDER_LIMIT_PER_IP = 10;
+const ORDER_LIMIT_WINDOW_MINUTES = 60;
+
+/**
+ * Rezerwuje miejsce w limicie zamówień dla adresu IP klienta. Zwraca id rezerwacji.
+ * Najpierw zapisujemy próbę, a dopiero potem liczymy: przy odwrotnej kolejności wiele
+ * żądań wysłanych w tej samej chwili zobaczyłoby jeszcze wolne miejsce.
+ */
+function reserve_order_slot(PDO $pdo): int
+{
+    $ip = substr((string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'), 0, 45);
+    $since = 'NOW() - INTERVAL ' . ORDER_LIMIT_WINDOW_MINUTES . ' MINUTE';
+
+    // Starszych adresów IP nie potrzebujemy, więc ich nie przechowujemy.
+    $pdo->prepare("DELETE FROM order_attempts WHERE created_at <= $since")->execute();
+
+    $pdo->prepare('INSERT INTO order_attempts (ip) VALUES (?)')->execute([$ip]);
+    $slotId = (int) $pdo->lastInsertId();
+
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM order_attempts WHERE ip = ? AND created_at > $since");
+    $stmt->execute([$ip]);
+    if ((int) $stmt->fetchColumn() > ORDER_LIMIT_PER_IP) {
+        release_order_slot($pdo, $slotId); // odrzucona próba nie przedłuża blokady
+        throw new AppError('TOO_MANY_ORDERS', 'Za dużo zamówień w krótkim czasie. Spróbuj ponownie później albo zamów przy kasie.', 429);
+    }
+
+    return $slotId;
+}
+
+/** Zwalnia miejsce w limicie, gdy zamówienie jednak nie powstało. */
+function release_order_slot(PDO $pdo, int $slotId): void
+{
+    $pdo->prepare('DELETE FROM order_attempts WHERE id = ?')->execute([$slotId]);
+}
+
+/**
+ * Losuje numer do odbioru: dwie różne litery i trzy cyfry, np. "BA-042" (462 000 możliwości).
  * Numer jest losowy (a nie kolejny), żeby nie dało się łatwo zgadywać cudzych zamówień.
+ * Zamówienia sprzed tej zmiany mają numery z jedną literą, np. "B-042".
  */
 function generate_order_code(): string
 {
     $letters = 'ABCDEFGHJKLMNPRSTUWXYZ'; // bez I, O, Q, V – łatwo je pomylić z cyframi
-    return $letters[random_int(0, strlen($letters) - 1)] . '-' . sprintf('%03d', random_int(0, 999));
+    $first = random_int(0, strlen($letters) - 1);
+    $second = ($first + random_int(1, strlen($letters) - 1)) % strlen($letters); // zawsze inna niż pierwsza
+    return $letters[$first] . $letters[$second] . '-' . sprintf('%03d', random_int(0, 999));
 }
 
 /**

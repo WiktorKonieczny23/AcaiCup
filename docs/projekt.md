@@ -46,7 +46,7 @@ Opis użytkowników (klient, pracownik, kierownik) i 11 scenariuszy krok po krok
 | F4 | Cena zależy tylko od rozmiaru; białko 20 g za 4 zł | `src/pricing.php` |
 | F5 | Na żywo: cena, kcal, białko, węglowodany, tłuszcz, alergeny | `app.js`, `cup.js` |
 | F6 | Produkty niedostępne są wyszarzone i nie da się ich zamówić | `api/menu.php`, `src/pricing.php` |
-| F7 | Zamówienie anonimowe z numerem do odbioru (np. E-886) | `api/orders.php`, `src/orders.php` |
+| F7 | Zamówienie anonimowe z numerem do odbioru (np. EK-886) | `api/orders.php`, `src/orders.php` |
 | F8 | Płatność „przy kasie” zapisuje zamówienie; „online” pokazuje stronę „wkrótce” i nic nie zapisuje | `src/payments/`, `platnosc-wkrotce.html` |
 | F9 | Klient sprawdza status po numerze | `api/order-status.php` |
 | F10 | Statusy: new → preparing → ready → collected, anulowanie przed odbiorem; każda zmiana w historii | `STATUS_FLOW`, `order_status_log` |
@@ -135,6 +135,7 @@ z tokenem zwróconym przez `login.php` albo `me.php`. Lista endpointów: [README
 | 409 | `PAYMENT_UNAVAILABLE`, `PRODUCT_UNAVAILABLE`, `EXTRA_UNAVAILABLE`, `STATUS_NOT_ALLOWED`, `PRODUCT_EXISTS` | operacja niemożliwa w obecnym stanie |
 | 413 | `BODY_TOO_LARGE` | za duże żądanie |
 | 429 | `TOO_MANY_ATTEMPTS` | blokada logowania na 15 min |
+| 429 | `TOO_MANY_ORDERS` | ponad 10 zamówień na godzinę z jednego adresu IP |
 | 500 / 503 | `SERVER_ERROR`, `DB_UNAVAILABLE` | błąd serwera; szczegóły tylko w logu |
 
 ### 7.4 Najważniejsze endpointy – żądanie i odpowiedź
@@ -149,7 +150,7 @@ Odpowiedź `201`:
 
 ```json
 {"ok": true, "data": {
-  "order_code": "E-886", "status": "new", "status_label": "Przyjęte",
+  "order_code": "EK-886", "status": "new", "status_label": "Przyjęte",
   "total_price": 28.0, "payment_method": "cash", "payment_status": "pending", "redirect_url": null,
   "size": "M", "items": [{"slot": "layer_1", "name": "Acai bez cukru"}, "..."],
   "extra_protein": true, "nutrition": {"kcal": 0, "protein_g": 0, "carbs_g": 0, "fat_g": 0}, "allergens": ["..."]
@@ -159,10 +160,10 @@ Odpowiedź `201`:
 Klucze w `layers` to numery warstw od dołu. Cena z przeglądarki, nawet jeśli przyjdzie, jest ignorowana.
 Wartości w `nutrition` w przykładzie są zastąpione zerami – serwer liczy je z bazy.
 
-**`GET /api/order-status.php?code=E-886`** – status dla klienta
+**`GET /api/order-status.php?code=EK-886`** – status dla klienta
 
 ```json
-{"ok": true, "data": {"order_code": "E-886", "status": "preparing", "status_label": "W przygotowaniu",
+{"ok": true, "data": {"order_code": "EK-886", "status": "preparing", "status_label": "W przygotowaniu",
   "payment_method": "cash", "payment_status": "pending", "total_price": 28.0,
   "created_at": "2026-11-24 15:10:02", "updated_at": "2026-11-24 15:12:40"}}
 ```

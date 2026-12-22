@@ -6,6 +6,7 @@
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
+DROP TABLE IF EXISTS order_attempts;
 DROP TABLE IF EXISTS login_attempts;
 DROP TABLE IF EXISTS order_status_log;
 DROP TABLE IF EXISTS order_extras;
@@ -228,4 +229,14 @@ CREATE TABLE login_attempts (
     attempted_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_attempts_login (login, attempted_at),
     INDEX idx_attempts_ip (ip, attempted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Zamówienia z ostatniej godziny według adresu IP: limit w stałej ORDER_LIMIT_PER_IP (src/orders.php).
+-- Starsze wiersze kasuje aplikacja przy kolejnym zamówieniu.
+CREATE TABLE order_attempts (
+    id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    ip          VARCHAR(45)  NOT NULL,   -- 45 znaków mieści też adres IPv6
+    created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_order_attempts_ip (ip, created_at),
+    INDEX idx_order_attempts_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
