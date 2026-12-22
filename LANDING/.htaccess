@@ -1,0 +1,46 @@
+# mikawi.pl – landing page. Acai Cup przeniesiony na acai.mikawi.pl, burger na burger.mikawi.pl.
+
+# Lokalnie (XAMPP) .htaccess w katalogu repo blokuje wszystko – ten katalog jest publiczny.
+Require all granted
+
+Options -Indexes
+AddDefaultCharset UTF-8
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Wymuszenie HTTPS (opcja „Wymuś SSL” w DirectAdmin jest wyłączona – robi to ten plik).
+    # Na localhost (XAMPP, Docker) zostaje http.
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # www -> bez www
+    RewriteCond %{HTTP_HOST} ^www\.mikawi\.pl$ [NC]
+    RewriteRule ^ https://mikawi.pl%{REQUEST_URI} [R=301,L]
+
+    # Stare adresy Acai Cup (do 12.2026 aplikacja działała pod mikawi.pl).
+    # API: 308, żeby POST (zamówienie z kiosku) nie zamienił się w GET.
+    RewriteRule ^api/(.*)$ https://acai.mikawi.pl/api/$1 [R=308,L]
+    RewriteRule ^panel(/.*)?$ https://acai.mikawi.pl/panel$1 [R=301,L]
+    RewriteRule ^platnosc-wkrotce\.html$ https://acai.mikawi.pl/platnosc-wkrotce.html [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)powrot=platnosc(&|$)
+    RewriteRule ^$ https://acai.mikawi.pl/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+    <FilesMatch "\.(html|js|css)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
